@@ -653,6 +653,16 @@ A Group Policy Object includes directory-stored information and a file-system te
 
 **Learning exercise:** Use the academy's harmless test GPO lab to compare intended and actual settings.
 
+**Threat context — Unauthorized Group Policy modification (T1484.001):** Group Policy distributes approved configuration to domain systems. Unauthorized modification may affect the integrity of many endpoints. The GPO object in AD and corresponding policy content need consistent review; resultant policy depends on links, inheritance, filtering and client processing.
+
+**Investigation:** Compare directory and policy-file change records against approved tickets, GPO ownership and scope. Examine resultant policy on authorized test devices. Distinguish a normal scheduled policy change from unexplained modifications.
+
+**Protection:** Restrict policy administration to accountable roles, monitor changes and retest the intended client configuration after approved remediation.
+
+- [MITRE ATT&CK T1484.001](https://attack.mitre.org/techniques/T1484/001/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0305/)
+- [Directory changes audit](https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-directory-service-changes)
+
 **Topic references**
 
 - [Group Policy scope](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
@@ -1008,6 +1018,16 @@ Certificate templates define issuance and purpose constraints. Enterprise CA set
 **Hardening and validation:** Restrict unnecessary template control, preserve normal enrollment and verify approved fixes.
 
 **Learning exercise:** Compare an ordinary test template to a fictional employee authentication requirement.
+
+**Threat context — Authentication certificate abuse (T1649):** Authentication certificates can represent durable identity credentials. In an AD CS environment, a weakness in issuance policy, key custody or identity mapping may undermine the relying party's assurance. These surfaces are distinct; an ESC classification is a configuration observation, not proof that an identity was impersonated.
+
+**Investigation:** Correlate CA request/issuance records with approved enrollment, certificate metadata and identity authentication telemetry. Confirm the template, issuing CA, mapping policy, software version and actual affected scope. No single issuance event establishes misuse.
+
+**Protection:** Review current Microsoft certificate posture findings and independently validate ownership, template policy, CA protection and legitimate authentication. Coordinate certificate incident response with PKI owners.
+
+- [MITRE ATT&CK T1649](https://attack.mitre.org/techniques/T1649/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0240/)
+- [Certificate posture](https://learn.microsoft.com/defender-for-identity/security-posture-assessments/certificates)
 
 **Topic references**
 
@@ -1448,6 +1468,16 @@ Credential Guard uses virtualization-based isolation to protect supported authen
 
 **Learning exercise:** Compare fictional endpoint protection records and classify unsupported hardware separately from a missing control.
 
+**Threat context — LSASS credential exposure (T1003.001):** The Local Security Authority process handles sensitive authentication functions. Unauthorized access to its memory can threaten credential confidentiality. Credential Guard, LSA protection and protected administrative workflows are complementary controls; none establishes complete endpoint integrity by itself.
+
+**Investigation:** Correlate endpoint security alerts with approved diagnostic activity, device role, account scope and identity logs. Do not treat a legitimate signed process or a process-access event in isolation as proof of compromise.
+
+**Protection:** Use supported credential protection features, restrict local administrative access, separate privileged identities and follow incident response procedures when exposure is suspected.
+
+- [MITRE ATT&CK T1003.001](https://attack.mitre.org/techniques/T1003/001/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0363/)
+- [Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/)
+
 **Topic references**
 
 - [Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/)
@@ -1484,6 +1514,16 @@ System-state backup and directory database records contain sensitive identity ma
 **Hardening and validation:** Protect backups with independent administration, access restrictions and supported recovery processes.
 
 **Learning exercise:** Classify a fictional backup access review without opening any sensitive database.
+
+**Threat context — NTDS directory data exposure (T1003.003):** The AD database and associated recovery data are sensitive assets. Unauthorized acquisition can have a broad confidentiality impact, distinct from a single compromised endpoint. The recovery team must consider the integrity and access history of protected backups as well as live DCs.
+
+**Investigation:** Review authorized backup and recovery activities, endpoint integrity alerts and access-policy changes with the responsible identity and backup teams. Determine which systems and time periods are actually supported by evidence.
+
+**Protection:** Restrict and monitor backup access, maintain protected recovery infrastructure, and use supported forest recovery and credential response procedures where warranted.
+
+- [MITRE ATT&CK T1003.003](https://attack.mitre.org/techniques/T1003/003/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0586/)
+- [Forest recovery](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover)
 
 **Topic references**
 
@@ -1645,6 +1685,16 @@ Federated authentication relies on a configured trusted identity provider to val
 
 **Learning exercise:** Explain why restoring an application does not establish restored federation trust.
 
+**Threat context — Hybrid identity authentication integrity (T1556.007):** Federation and hybrid authentication services participate in establishing identity trust. Unauthorized changes to authentication infrastructure can affect relying services even when ordinary endpoint controls remain operational.
+
+**Investigation:** Review configuration changes and service-integrity evidence with identity owners; correlate on-premises authentication and cloud audit records. Confirm the deployed authentication method rather than assuming all hybrid tenants use federation.
+
+**Protection:** Protect critical identity infrastructure with separated administrative access, monitor trust changes, and rehearse coordinated recovery using supported procedures.
+
+- [MITRE ATT&CK T1556.007](https://attack.mitre.org/techniques/T1556/007/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0293/)
+- [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices)
+
 **Topic references**
 
 - [Hybrid authentication methods](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn)
@@ -1719,6 +1769,15 @@ An application object defines an application; a service principal represents its
 **Hardening and validation:** Require ownership and least privilege; revoke unauthorized grants through approved response.
 
 **Learning exercise:** Compare a fictional application permission record to a stated business purpose.
+
+**Threat context — Unauthorized cloud application credentials (T1098.001):** Cloud applications and service principals have credential and permission lifecycles separate from human accounts. Unapproved changes to an application's credentials or ownership can alter the assurance of its existing access.
+
+**Investigation:** Correlate application audit, owner records, approved credential lifecycle events, workload sign-ins and resource activity. Treat the recorded permission and the observed resource action as distinct facts.
+
+**Protection:** Require accountable application owners, narrowly justified grants, protected credential lifecycle and independent containment verification for affected workloads.
+
+- [MITRE ATT&CK T1098.001](https://attack.mitre.org/techniques/T1098/001/)
+- [Application security operations](https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications)
 
 **Topic references**
 
@@ -1831,6 +1890,16 @@ Microsoft Entra ID Protection distinguishes the probability that a specific sign
 **Hardening and validation:** Establish risk response procedures and preserve emergency access.
 
 **Learning exercise:** Classify a synthetic risk alert as requiring investigation, not automatically compromised.
+
+**Threat context — Misuse of valid cloud accounts (T1078.004):** A valid authentication or session can be associated with unauthorized use. Cloud account risk is contextual: the same identity can perform both legitimate and suspicious actions. A risk score or unusual location is a signal, not proof of compromise.
+
+**Investigation:** Compare sign-in details, device and application context, risky-user history, resource operations and known business activity. Record confirmed observations separately from inferred intent.
+
+**Protection:** Use phishing-resistant authentication where supported, apply scoped policy, monitor sensitive resource changes and verify incident containment with owners.
+
+- [MITRE ATT&CK T1078.004](https://attack.mitre.org/techniques/T1078/004/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0546/)
+- [Risk investigation](https://learn.microsoft.com/azure/active-directory/identity-protection/howto-identity-protection-investigate-risk)
 
 **Topic references**
 
@@ -2076,6 +2145,16 @@ Registration and join establish device identity relationships; compliance is a s
 **Hardening and validation:** Use supported device governance and verify policy evaluation rather than relying on registration alone.
 
 **Learning exercise:** Classify a fictional registered device with unknown compliance as insufficient evidence.
+
+**Threat context — Unauthorized device registration (T1098.005):** A device registration establishes an identity relationship, not necessarily device compliance or ownership assurance. Unauthorized changes to device identity can undermine the intended access governance of a tenant.
+
+**Investigation:** Review registration and ownership changes alongside authentication details and approved device provisioning records. Compare device join and compliance state with actual access-policy outcomes; a newly registered device is not inherently malicious.
+
+**Protection:** Restrict unnecessary enrollment, require appropriate authentication assurance and investigate unapproved device changes through established incident response.
+
+- [MITRE ATT&CK T1098.005](https://attack.mitre.org/techniques/T1098/005/)
+- [MITRE detection strategy](https://attack.mitre.org/detectionstrategies/DET0036/)
+- [Entra device concepts](https://learn.microsoft.com/en-us/entra/identity/devices/overview)
 
 **Topic references**
 
