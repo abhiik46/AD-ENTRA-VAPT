@@ -2,6 +2,12 @@
 
 A free-first, beginner-to-professional identity security study path. 24 weeks, six days per week, 3–4 hours daily (432–576 hours). Designed for a 32 GB laptop.
 
+## Interactive study portal
+
+[Open portal source (docs/index.html)](docs/index.html) — searchable guide library, category and difficulty filters, light/dark theme, copyable read-only examples, quizzes and browser-local study progress.
+
+To publish the site, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, select **main** and **/docs**, and save. The expected URL is https://abhiik46.github.io/AD-ENTRA-VAPT/ (hosting not yet verified). The HTML can also be opened locally after cloning the repository.
+
 ## Start here
 - [24-week roadmap](ROADMAP.md)
 - [Lab setup](labs/SETUP.md)
