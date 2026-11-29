@@ -37,3 +37,7 @@ A local Markdown link-check workflow is configured; execution has not been verif
 ## AD CS specialism
 - [AD CS field guide](textbook/ADCS-FIELD-GUIDE.md)
 - [28-project AD CS tooling and research catalog](research/ADCS-TOOLS.md)
+
+## Technical cheatsheet library
+
+[Browse eight technical cheatsheets](cheatsheets/README.md) or use the [interactive portal](docs/index.html), including full-text search, in-page reading, code copying and local progress tracking. The new guides are based on Microsoft documentation and independent educational explanations. Exercises remain unexecuted; verify settings and licensing for your environment.
