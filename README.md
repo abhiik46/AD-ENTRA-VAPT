@@ -54,3 +54,11 @@ A local Markdown link-check workflow is configured; execution has not been verif
 - [Reference review and tool provenance](research/REFERENCE-REVIEW.md) — four supplied references plus official technical guidance.
 
 Both lab and practicum experiences are embedded in the [interactive portal](docs/index.html). Lab execution remains unverified; the practicum is deliberately synthetic. No external executable has been mirrored or executed.
+
+## Interactive identity exposure atlas
+
+[Open the visual atlas source](docs/identity-atlas.html) · [Read the map workbook](docs/IDENTITY-ATLAS.md)
+
+Twelve conceptual maps with 48 selectable nodes and 36 labeled trust relationships. Includes search, track filters, zoom, keyboard navigation, dark/light mode, evidence review, remediation and browser-local progress. These are fictional architectural maps, not executable attack chains or automated analysis of a real environment. The supplied reference site could not be retrieved; the design is original and based on Microsoft exposure and governance documentation.
+
+Live site (requires configured Pages): https://abhiik46.github.io/AD-ENTRA-VAPT/identity-atlas.html
