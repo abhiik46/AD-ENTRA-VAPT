@@ -32,6 +32,15 @@ const url = name=>pathToFileURL(path.resolve('docs',name)).href;
  await page.locator('#review').check();
  assert.match(await page.locator('#totalReviewed').innerText(),/1\/56/);
  await page.locator('#review').uncheck();
+ for(const id of ['ntlm','ca','delegation','key-management','identityrisk','incident-scope']) {
+   await page.goto(url('ad-graph.html')+'#'+id);
+   await page.locator('#deepPanel').waitFor({state:'visible'});
+   assert((await page.locator('#deepBody').innerText()).length>100,id+' article');
+   assert.equal(await page.locator('#deepFlow .flow-step').count(),3,id+' diagram');
+   assert(await page.locator('#deepRefs a').count()>=2,id+' topic references');
+   await page.locator('#deepPanel summary').click();
+   assert(await page.locator('#deepAnswer').isVisible(),id+' knowledge check');
+ }
  await page.goto(url('ad-graph.html')+'#apps');
  await page.locator('#deepCase').waitFor({state:'visible'});
  assert.match(await page.locator('#deepCase').getAttribute('href'),/case=CS-002/);
