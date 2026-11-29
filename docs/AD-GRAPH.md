@@ -915,3 +915,38 @@
 ## Source attribution and scope
 
 The supplied JSON was inspected for its taxonomy, graph structure and missing control topics. Its offensive procedures, commands and tool execution chains were not copied. Original educational material is based on existing academy content and Microsoft guidance. See [source review](GRAPH-SOURCE-REVIEW.md) for structural findings and limitations.
+
+
+## V2.1 — visual motion and reference coverage
+
+The interactive graph offers optional gentle floating motion with synchronized connector endpoints. Motion is off by default and respects reduced-motion preferences. This is not a force-directed attack-path engine. Each concept now includes its existing node reference and one or two additional domain-level reading links, verified as relevant background on 2026-11-30. These are not independent verification of every technical claim.
+
+### Foundation
+
+- [AD security architecture](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory)
+- [AD privileged access tier model](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model)
+
+### Authentication
+
+- [Windows authentication architecture](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-architecture)
+- [Kerberos protocol overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
+
+### Governance
+
+- [AD account governance](https://learn.microsoft.com/windows/security/identity-protection/access-control/active-directory-accounts)
+- [AD security best practices](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory)
+
+### PKI
+
+- [Certificate security posture](https://learn.microsoft.com/defender-for-identity/security-posture-assessments/certificates)
+- [Windows audit configuration](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
+
+### Protection
+
+- [Domain controller hardening](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack)
+- [Windows audit coverage](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
+
+### Hybrid
+
+- [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices)
+- [Entra identity governance](https://learn.microsoft.com/en-us/entra/id-governance/best-practices-secure-id-governance)
