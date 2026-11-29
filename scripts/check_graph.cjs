@@ -20,6 +20,9 @@ for (const n of nodes) {
   assert(fs.existsSync(n.guide),n.guide+' missing');
   assert(groups.includes(n.group),'known category');
   assert((n.contextRefs||[]).length>=1,'additional reading required');
+  for(const k of ['title','body','example','question','answer']) assert(n.deep?.[k],n.id+' missing technical article '+k);
+  assert.equal(n.deep.flow.length,3,n.id+' concept diagram');
+  assert(n.deep.refs.length>=2,n.id+' topic references');
 }
 const layout = new Function('nodes','edges','groups',script.slice(script.indexOf('function forceLayout'),script.indexOf('function draw()'))+';return forceLayout(nodes)');
 for(const [label,items] of [['All',nodes],...groups.map(g=>[g,nodes.filter(n=>n.group===g)])]) {
