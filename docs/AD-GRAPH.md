@@ -950,3 +950,76 @@ The interactive graph offers optional gentle floating motion with synchronized c
 
 - [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices)
 - [Entra identity governance](https://learn.microsoft.com/en-us/entra/id-governance/best-practices-secure-id-governance)
+
+
+## V3 — detailed source-checked study extensions
+
+Reference review: 30 November 2026. Exercises are conceptual and have not been executed. Each extension distinguishes control evidence from proof of compromise.
+
+### Kerberos — Understanding ticket audit evidence
+
+The initial authentication exchange and the service-ticket exchange are separate operations. Audit events 4768 and 4769 record requests for those ticket types when the applicable audit settings are enabled. Starting with the January 14, 2025 cumulative security update, Windows Server 2016 and later can emit a revised 4768 schema. Normalize event versions before comparing fields across domain controllers. In a fictional dataset, distinguish a normal ticket request from an unexplained anomaly; do not treat a ticket event by itself as proof of credential theft.
+
+**Question:** A SIEM parser expects an older 4768 schema. Why could an updated DC appear to have missing values?
+
+**Answer:** The event schema and parser may differ; verify build, event version, raw record and normalization before interpreting absence.
+
+- [Event 4768 and schema changes](https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4768)
+- [Advanced audit policy](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration)
+
+### LDAP signing — Signing versus channel binding
+
+LDAP signing protects integrity, TLS protects the transport, and channel binding connects a supported TLS-protected authentication exchange to its channel. These are related but not interchangeable protections. Microsoft documents stronger LDAP signing defaults for new Windows Server 2025 deployments; an upgrade can preserve earlier policy. Inventory the actual effective settings and business dependencies rather than judging the environment by the OS version alone.
+
+**Question:** Two fictional DCs run Server 2025. One is upgraded, the other newly installed. Can you assume their effective signing policies match?
+
+**Answer:** No. Check effective policy and deployment history, then validate normal application compatibility.
+
+- [LDAP signing overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+- [LDAP channel binding](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+- [Group Policy and upgrade behavior](https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy)
+
+### Windows LAPS — Legacy versus native Windows LAPS
+
+Windows LAPS supports managed local-account password backup. AD storage protection includes directory permissions and optional encryption in supported configurations. Legacy emulation mode follows older policy and does not provide native password encryption or password history. Therefore identify the actual deployment mode, directory destination, authorized readers and rotation evidence. A rotation record is sufficient for this exercise; never collect password values.
+
+**Question:** A team reports that every endpoint runs modern Windows. Does this prove native encrypted Windows LAPS is deployed?
+
+**Answer:** No. Verify policy, mode, storage destination, supported settings and evidence of rotation.
+
+- [Windows LAPS overview](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview)
+- [Windows LAPS architecture](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview)
+
+### Certificate mapping — Version-aware certificate authentication
+
+A certificate can be correctly signed and still fail identity mapping. Microsoft's KB5014754 describes stronger certificate-to-account mapping requirements; in Full Enforcement mode, authentication is denied if the certificate cannot meet strong-mapping criteria. Review installed updates and applicable mapping policy before using historical findings. Do not weaken enforcement to reproduce an old lab. Retest normal authorized certificate-based sign-in with PKI and directory owners.
+
+**Question:** An old assessment labels a template risky, but a current authorized authentication test fails. What does that establish?
+
+**Answer:** Only the observed failure in that test context. Review template exposure and mapping requirements independently; do not claim either compromise or complete remediation from one result.
+
+- [KB5014754](https://support.microsoft.com/help/5014754)
+- [Windows hardening timeline](https://support.microsoft.com/en-us/servicing/os/windows/2024/02/latest-windows-hardening-guidance-and-key-dates)
+
+### Entra access policy — Verify effective Conditional Access
+
+The presence of a policy does not establish its enforcement. Use sign-in details to distinguish applied policy decisions, report-only results, device context and the requested resource. Multiple policies may be evaluated for one sign-in. Review exclusions and emergency access before approved enforcement. In a synthetic dataset record policy state, user or workload type, result and the business requirement rather than counting policies.
+
+**Question:** A report-only policy predicts a block. Does this establish that the access attempt was blocked?
+
+**Answer:** No. The predicted decision is not an enforced block. Review the actual sign-in outcome and other applied policies.
+
+- [Sign-in activity details](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details)
+- [Conditional Access activity logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/how-to-view-applied-conditional-access-policies)
+- [Insights and reporting workbook](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting)
+
+### Workload Conditional Access — Workload policy verification
+
+User-based authentication policy does not establish workload identity coverage. Workload Conditional Access has its own supported identity types, policy scope and license requirements. Microsoft documents service principal sign-in logs and report-only evaluation for supported workload policies. Compare the intended service identity with the actual policy assignment and resource behavior. Keep configuration testing limited to the approved test tenant.
+
+**Question:** A user MFA policy is enforced for all employees. Does that prove an application-only service principal is governed by it?
+
+**Answer:** No. Workload authorization and applicable workload policy must be assessed separately.
+
+- [Conditional Access for workload identities](https://learn.microsoft.com/azure/active-directory/conditional-access/workload-identity)
+- [Conditional Access reporting](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting)
