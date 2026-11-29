@@ -60,3 +60,18 @@ Retest: Confirm revised ACL and successful normal enrollment. Severity depends o
 - [Microsoft KB5014754](https://support.microsoft.com/help/5014754) — certificate authentication changes; review current update applicability.
 
 This is original assessment-oriented material, not a reproduction of the reference's exploitation commands. Lab execution and ESC17 definition remain unverified.
+
+## Tool research and enterprise validation
+
+The [AD CS tooling catalog](../research/ADCS-TOOLS.md) contains 28 GitHub projects spanning AD CS research, audit, administration, certificate analysis, detection and monitoring. Select tools by evidence requirement rather than assuming identical coverage.
+
+### Version-aware validation checklist
+- Record OS build and security-update level for every CA and DC in scope; compare certificate mapping policy with [KB5014754](https://support.microsoft.com/help/5014754). Historical descriptions of compatibility mode may not reflect patched DC behavior.
+- Establish template publication status, intended EKUs, approved enrollment population, administrative ownership and issuance requirements with the PKI team.
+- Compare scanner observations with independently collected CA and directory configuration. Preserve disagreements and collection errors as limitations.
+- Review historical issuance evidence where approved; correlate request and issuance records using CA identity and request ID, and review relevant directory audit activity. Do not infer compromise from issuance alone.
+- Confirm audit settings, retention, time synchronization, event forwarding and SIEM ingestion. Microsoft documents CA events 4886 and 4887 in its [secure administration guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority).
+- Prioritize changes with the service owner; test ordinary enrollment, renewal, revocation and authentication after approved remediation. Document rollback and residual risk.
+
+### Synthetic lab deliverable
+Build a test CA inventory and record template ownership, intended use, authorized enrollment population and approval policy. Compare these to a fictional business requirement, classify deviations, propose changes and write a retest plan. Collect normal test enrollment events if a lab is available. Mark any unexecuted exercise as untested.
