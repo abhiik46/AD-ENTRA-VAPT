@@ -1,6 +1,6 @@
 # AD DS real-world incident studies
 
-26 documented incidents or campaigns. Source summaries are paraphrased from public reporting (some based on indexed excerpts); recommendations and exercises are original defensive analysis, not historical facts. No lab replay is required.
+27 documented incidents or campaigns. Source summaries are paraphrased from public reporting (some based on indexed excerpts); recommendations and exercises are original defensive analysis, not historical facts. No lab replay is required.
 
 - CS-027: Help desk impersonation and AD CS — case 1
 - CS-028: Help desk impersonation and AD CS — case 2
@@ -28,6 +28,7 @@
 - CS-050: IcedID macro and Nokoyawa
 - CS-051: Remote access port change — ransomware
 - CS-052: AvosLocker — campaign C0018
+- CS-054: IcedID and REvil — domain-wide ransomware
 
 ## CS-027 — Help desk impersonation and AD CS — case 1
 
@@ -650,3 +651,27 @@ Using fictional records, distinguish the reported fact from the technical interp
 
 ### Source and limitations
 [Original report](https://attack.mitre.org/campaigns/C0018/). Public reporting is selective; the named victim, exact configuration and complete impact may not be disclosed. Report year is publication year, not necessarily occurrence year.
+
+---
+
+## CS-054 — IcedID and REvil — domain-wide ransomware
+
+**AD DS | Incident | Report year 2021**
+
+### What was reported
+The DFIR Report documented an IcedID intrusion associated with REvil ransomware and domain-controller involvement. Investigators reassessed their initial suspicion of Exchange exploitation and concluded the observed entry was IcedID.
+
+### Core technical concept: Root-cause validation and domain recovery
+A vulnerable or exposed server is not evidence that it was the entry point. Distinguish the first observed malicious activity from the initial hypothesis and preserve competing explanations until telemetry supports one.
+
+### Defensive investigation (proposed)
+Email and endpoint telemetry, Exchange activity logs, DC integrity evidence and recovery records. Establish scope, correlate timestamps and preserve evidence privately. Unknown evidence is not a pass.
+
+### Containment, hardening and retest (proposed)
+Reconstruct the source of compromise from preserved telemetry, protect privileged accounts, confirm DC integrity and validate supported recovery. Document the reason an initial hypothesis was rejected. Record control owner, expected result and actual retest evidence.
+
+### Classroom exercise
+Create a synthetic evidence matrix with a confirmed observation, a plausible inference and an unknown. Explain why the distinction affects incident response and identify a measurable recovery test.
+
+### Source and limitations
+[Original report](https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/). Report year refers to publication; full forensic records are not public.
