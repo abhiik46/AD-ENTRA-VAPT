@@ -8,7 +8,7 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 
 | Resource | Purpose |
 |---|---|
-| [Graph Studio](docs/ad-graph.html) | Animated, searchable concept network with technical articles, evidence and review notes. |
+| [Graph Studio](docs/ad-graph.html) | Animated, searchable network of 56 concepts and 82 relationships. Each node opens a technical article, worked example, diagram, knowledge check, evidence checklist and topic references. |
 | [Learning roadmap](ROADMAP.md) | 24-week beginner-to-professional study sequence. |
 | [Technical textbook](textbook/README.md) | Directory, authentication, PKI, cloud and governance chapters. |
 | [Cheatsheets](cheatsheets/README.md) | Concise technical and diagnostic references. |
@@ -22,7 +22,7 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 
 Clone the repository or download its ZIP, then open `docs/ad-graph.html` in a browser. The graph does not require a server or external JavaScript dependencies. Open `docs/library.html` for the courses, exercises and incident atlas. On GitHub itself, HTML source is not executed.
 
-For hosted access, enable GitHub Pages from the `main` branch and `/docs` folder in repository settings. The expected public site is linked above; deployment must succeed before the URL works.
+For hosted access, enable GitHub Pages from the `main` branch and `/docs` folder in repository settings. The public site is linked above. Check [Actions](https://github.com/abhiik46/AD-ENTRA-VAPT/actions) for deployment and browser-test status.
 
 ## Research and quality
 
