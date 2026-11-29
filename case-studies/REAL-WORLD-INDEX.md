@@ -1,10 +1,10 @@
 # Real-world identity incident atlas
 
-52 study entries: named incidents, anonymized incident reports and multi-victim campaigns, not necessarily 52 named victims. Related campaigns are labeled separately by reporting period; two AD CS cases share one disclosure. Sources were reviewed via public search results and selected article text, not a full forensic record. Report year is the publication year. Historical facts are separated from defensive analysis; exact configuration and outcomes are marked unknown when unavailable.
+54 study entries: named incidents, anonymized incident reports and multi-victim campaigns, not necessarily 54 named victims. Related campaigns are labeled separately by reporting period; two AD CS cases share one disclosure. Sources were reviewed via public search results and selected article text, not a full forensic record. Report year is the publication year. Historical facts are separated from defensive analysis; exact configuration and outcomes are marked unknown when unavailable.
 
 - [Entra — 19 entries](ENTRA-REAL-INCIDENTS.md)
-- [Hybrid — 7 entries](HYBRID-REAL-INCIDENTS.md)
-- [AD DS — 26 entries](AD-DS-REAL-INCIDENTS.md)
+- [Hybrid — 8 entries](HYBRID-REAL-INCIDENTS.md)
+- [AD DS — 27 entries](AD-DS-REAL-INCIDENTS.md)
 
 | ID | Track | Report year | Type | Study | Source |
 |---|---|---|---|---|---|
@@ -60,3 +60,5 @@
 | CS-050 | AD DS | 2023 | Incident | IcedID macro and Nokoyawa | [Report](https://thedfirreport.com/2023/05/22/icedid-macro-ends-in-nokoyawa-ransomware/) |
 | CS-051 | AD DS | 2020 | Incident | Remote access port change — ransomware | [Report](https://thedfirreport.com/2020/07/13/ransomware-again-but-we-changed-the-rdp-port/) |
 | CS-052 | AD DS | 2022 | Incident | AvosLocker — campaign C0018 | [Report](https://attack.mitre.org/campaigns/C0018/) |
+| CS-053 | Hybrid | 2023 | Campaign | Peach Sandstorm — identity espionage | [Report](https://www.microsoft.com/en-us/security/blog/2023/09/14/peach-sandstorm-password-spray-campaigns-enable-intelligence-collection-at-high-value-targets/) |
+| CS-054 | AD DS | 2021 | Incident | IcedID and REvil — domain-wide ransomware | [Report](https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/) |
