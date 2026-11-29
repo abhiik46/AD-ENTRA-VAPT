@@ -16,3 +16,14 @@ Use only systems you own or have explicit authorization to assess. Keep intentio
 
 ## Status
 Initial curriculum and assessment reference published. Daily textbook chapters, expanded interview bank and independently executed labs remain future work. LinkedIn redirects are not all verified. External resources remain subject to their original licenses.
+
+## Expanded academy
+- [Textbook chapters](textbook/README.md)
+- [Documentation home](docs/index.md)
+- [Identity relationship map](docs/identity-map.md)
+- [Certification guide](study/CERTIFICATIONS.md)
+- [Enterprise case studies](case-studies/README.md)
+- [Report template](assessment/REPORT-TEMPLATE.md)
+- [Quality and release gates](QUALITY.md)
+
+A local Markdown link-check workflow is configured; execution has not been verified. GitHub Pages hosting, full ZIP migration and external URL validation remain pending.
