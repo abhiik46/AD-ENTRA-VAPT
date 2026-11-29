@@ -14,3 +14,9 @@ jobs:
 
       - name: Validate graph data, JavaScript and default layouts
         run: node scripts/check_graph.cjs
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test interactive academy in Chromium
+        run: node scripts/check_browser.cjs
