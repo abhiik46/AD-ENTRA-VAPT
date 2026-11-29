@@ -45,3 +45,12 @@ A local Markdown link-check workflow is configured; execution has not been verif
 ## Real-world identity incident atlas
 
 [Explore 54 public incident and campaign studies](case-studies/REAL-WORLD-INDEX.md): 27 AD DS, 19 Entra and 8 hybrid entries. The [interactive portal](docs/index.html#incidents) includes search, track and type filters and expandable incident explanations. Each entry separates reported facts from defensive investigation, hardening and classroom exercises. Source review includes indexed extracts and selected article text; case studies are not full forensic reconstructions.
+
+## Practical academy expansion
+
+- [Eight practical labs](labs/PRACTICAL-WORKBOOK.md) — prerequisites, step-by-step procedures, expected observations, troubleshooting and completion criteria.
+- [Enterprise assessment practicum](assessment/ENTERPRISE-PRACTICUM.md) — fifteen fictional control decisions and worked evidence interpretation.
+- [Synthetic evidence dataset](assessment/SYNTHETIC-CONTROLS.csv) — offline exercise and answer key.
+- [Reference review and tool provenance](research/REFERENCE-REVIEW.md) — four supplied references plus official technical guidance.
+
+Both lab and practicum experiences are embedded in the [interactive portal](docs/index.html). Lab execution remains unverified; the practicum is deliberately synthetic. No external executable has been mirrored or executed.
