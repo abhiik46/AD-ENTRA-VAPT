@@ -1,6 +1,6 @@
 # Identity security technical reference
 
-Companion to [Graph Studio](ad-graph.html). 56 concepts and 82 conceptual relationships. Use the interactive graph for exploration; use this reference for offline reading. References support technical explanations, with broader reading distinguished from topic-specific sources. Examples are fictional; lab execution is not asserted.
+Companion to [Graph Studio](ad-graph.html). 56 concepts and 82 conceptual relationships. Examples are fictional; no lab execution is asserted. Topic-specific research is distinguished from general reading.
 
 ## Foundation
 
@@ -17,6 +17,21 @@ Companion to [Graph Studio](ad-graph.html). 56 concepts and 82 conceptual relati
 **Hardening and retest:** Protect all identity control-plane assets, separate administration and document recovery scope.
 
 **Exercise:** Draw a fictional two-domain forest and verify both domains are represented in an approved inventory.
+
+**Forest, domain and OU boundaries**
+
+The forest is the overarching directory trust boundary; domains partition directory data, while organizational units arrange objects for administration and policy. Domains within one forest have built-in transitive trust relationships. An OU may limit routine delegated administration but does not constitute an independent forest boundary. Assess ownership and administrative dependencies before describing an architecture as isolated.
+
+**Concept diagram:** Forest → Domain partition → Organizational unit
+
+**Worked example:** An acquired company is placed in a dedicated OU. The business calls it an isolated directory. Record the actual delegation and forest ownership; distinguish operational separation from a separate identity trust boundary.
+
+**Knowledge check:** Does moving accounts to another OU create an independent forest security boundary?
+
+**Answer:** No. OU delegation and forest-level trust are distinct.
+
+- [AD logical model](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model)
+- [Service administrator authority](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority)
 
 [Node reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/02-directory.md)
 
@@ -35,6 +50,21 @@ Further reading: [AD security architecture](https://learn.microsoft.com/en-us/wi
 **Hardening and retest:** Restrict DNS administration, maintain approved resolvers and monitor time health.
 
 **Exercise:** In an isolated lab compare expected DNS service records and time source to client observations.
+
+**DC Locator and service discovery**
+
+AD uses DNS service records to advertise domain-controller capabilities and support discovery. Sites influence which domain controller a client locates. Windows Server 2025 changes legacy NetBIOS-based discovery behavior. Authentication failure can therefore reflect resolver, discovery or site configuration rather than an invalid credential. Establish the service dependency before investigating identity threats.
+
+**Concept diagram:** Client resolver → DNS service records → Domain service discovery
+
+**Worked example:** A lab client can ping a DC but cannot discover its domain. Compare the approved resolver, service records and a healthy reference client; capture the observed error before classifying the issue.
+
+**Knowledge check:** Does successful ICMP reachability establish directory authentication health?
+
+**Answer:** No. DNS service discovery, time, protocol connectivity and authentication need separate verification.
+
+- [DC Locator](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator)
+- [DC discovery troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/troubleshoot-domain-controller-location-issues)
 
 [Node reference](https://learn.microsoft.com/en-us/defender-for-identity/investigate-domain) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
 
@@ -57,6 +87,8 @@ Further reading: [AD security architecture](https://learn.microsoft.com/en-us/wi
 **Domain controller compromise: why the forest matters**
 
 A writable DC is an authority for directory records, account authentication and replication. The security boundary is the forest, not an isolated server. Microsoft cautions that a compromised DC can invalidate trust in the forest. This differs from a compromised ordinary member server, where the directory may still be trustworthy. Assess management systems and backup administrators as part of the identity control plane, not just the DC's operating system.
+
+**Concept diagram:** Identity request → Domain controller → Authorized service
 
 **Worked example:** Fictional evidence: DC-A is patched and centrally monitored; DC-B has no endpoint-integrity evidence and shares a management account with ordinary workstations. Record the second DC's integrity as unknown and the administrative design as a control gap. A patch report cannot establish trustworthy administration.
 
@@ -97,6 +129,21 @@ DCSync is a credential-access threat associated with misuse of directory replica
 
 - [MITRE credential access](https://attack.mitre.org/tactics/TA0006/)
 - [Defender identity alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr)
+
+**Directory consistency and replication context**
+
+Connection objects represent inbound replication relationships. Directory partitions and sites determine replication scope and topology. A successful read from one domain controller is not proof that every other controller has the same current state. Legitimate replication health and authorization to interact with directory data are separate assessment questions. Avoid treating ordinary replication activity as a credential-access alert without context.
+
+**Concept diagram:** Approved directory change → Replication topology → Consistent directory state
+
+**Worked example:** Two fictional DCs return different group membership results after a documented change. Compare the collection times and replication health before assigning a cause. Escalate unexplained changes independently of normal convergence.
+
+**Knowledge check:** Does inconsistent data on two DCs prove tampering?
+
+**Answer:** No. Check replication health, timing and approved changes before reaching that conclusion.
+
+- [AD replication concepts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts)
+- [Windows event auditing](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
 
 [Node reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
 
@@ -151,6 +198,21 @@ Further reading: [AD security architecture](https://learn.microsoft.com/en-us/wi
 **Hardening and retest:** Review trust necessity, monitor configuration and document recovery boundaries.
 
 **Exercise:** Draw two fictional forests and explain which evidence is needed to establish authorized access.
+
+**Trust and resource authorization**
+
+Domain trusts facilitate authentication across directory boundaries. The configured relationship does not by itself grant every authenticated identity permission to every resource. Within a forest, built-in domain relationships are part of the shared directory architecture. For separately governed relationships, document the owner, business purpose, applicable policy and intended access scope.
+
+**Concept diagram:** Identity domain → Documented trust → Resource authorization
+
+**Worked example:** A partner has an approved trust for collaboration. An assessment report describes all partner users as having access to an internal application without inspecting its permissions. Mark that conclusion unverified and request the actual resource access evidence.
+
+**Knowledge check:** Does an existing trust prove access to a specified application?
+
+**Answer:** No. Resource authorization and applicable trust policy determine effective access.
+
+- [AD logical model](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model)
+- [Service administrator authority](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority)
 
 [Node reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/02-directory.md)
 
@@ -272,6 +334,21 @@ Further reading: [Windows authentication architecture](https://learn.microsoft.c
 
 **Exercise:** Compare synthetic client and server signing records; explain why signing is not authorization.
 
+**SMB integrity, confidentiality and compatibility**
+
+SMB signing protects message integrity, whereas encryption protects confidentiality. Windows release, edition, direction and effective policy affect signing requirements. Microsoft documentation distinguishes specific inbound and outbound defaults; do not apply one historical statement to every Windows build. File and share authorization must still be checked even when transport protections are enabled.
+
+**Concept diagram:** SMB client → Integrity protection → File service
+
+**Worked example:** A legacy storage device stops responding after an approved security baseline change. Identify the supported protocol and signing behavior, owner and compatibility issue. Request a governed remediation rather than indiscriminately relaxing the baseline.
+
+**Knowledge check:** Does SMB signing establish encrypted transport and correct resource permissions?
+
+**Answer:** No. Signing, encryption and resource authorization must each be assessed.
+
+- [SMB signing behavior](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing)
+- [SMB signing overview](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview)
+
 [Node reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
 
 Further reading: [Windows authentication architecture](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-architecture) · [Kerberos protocol overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
@@ -372,6 +449,8 @@ Further reading: [AD account governance](https://learn.microsoft.com/windows/sec
 
 A security group can carry permissions through nested membership and resource assignments. Membership in a group does not automatically mean the same access on every resource. Event 4728 applies to additions to security-enabled global groups; 4732 and 4756 cover local and universal group scopes respectively. Review the identity of the actor, the target group, approval and effective access instead of treating all additions as compromise.
 
+**Concept diagram:** Access request → Group assignment → Resource authorization
+
 **Worked example:** Fictional evidence: a global-group addition at 09:12 matches an approved request, but a privileged universal-group addition has no ticket. Investigate the second change independently. Confirm the actual entitlement was removed through approved change and ordinary resource access still works.
 
 **Knowledge check:** Does event 4728 prove someone joined Domain Admins?
@@ -405,6 +484,8 @@ Further reading: [AD account governance](https://learn.microsoft.com/windows/sec
 
 AD stores object security descriptors containing ownership and access-control information. An access control entry is only one input to an authorization decision: object class, inheritance, group membership and the requested right affect interpretation. Excessive delegated rights are therefore a security finding only when evaluated in scope and compared with approved business requirements. Privileged objects may follow different descriptor management rules from ordinary objects.
 
+**Concept diagram:** Principal → Security descriptor → Directory object
+
 **Worked example:** Fictional evidence: Helpdesk has an approved delegated right in an employee OU, while a separate privileged object has an unexplained security descriptor change. Review the two scopes independently. A 5136 event can establish an object modification with appropriate auditing, not the actual impact or malicious intent.
 
 **Knowledge check:** Why should a scanner-reported ACL finding be validated against the object and business requirement?
@@ -434,6 +515,23 @@ Further reading: [AD account governance](https://learn.microsoft.com/windows/sec
 
 **Exercise:** Use the academy's harmless test GPO lab to compare intended and actual settings.
 
+**Group Policy scope and resultant settings**
+
+A Group Policy Object includes directory-stored information and a file-system template. Linking, filtering, processing order, inheritance and endpoint state determine effective settings. A policy visible in a management console is not proof that all intended endpoints receive it. Review ownership of policy objects separately from policy application.
+
+**Concept diagram:** Policy configuration → Scope and processing → Resultant policy
+
+**Worked example:** A fictional hardening policy is documented as configured, but the approved test workstation does not show its required setting. Compare OU placement, filtering and resultant policy evidence. Record the configuration and enforcement observations separately.
+
+**Knowledge check:** Can a correctly configured policy fail to apply?
+
+**Answer:** Yes. Scope, filtering, processing and replication may affect the effective result.
+
+- [Group Policy scope](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+- [Group Policy processing](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing)
+
+Related study: [CS-029](../case-studies/REAL-WORLD-INDEX.md).
+
 [Node reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
 
 Further reading: [AD account governance](https://learn.microsoft.com/windows/security/identity-protection/access-control/active-directory-accounts) · [AD security best practices](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory)
@@ -455,6 +553,8 @@ Further reading: [AD account governance](https://learn.microsoft.com/windows/sec
 **Service identity exposure and credential lifecycle**
 
 Traditional service accounts, standalone managed accounts, group managed service accounts and delegated managed service accounts have different lifecycle and platform requirements. A gMSA is managed by the domain and permits approved services on authorized hosts to use a managed credential. Managed rotation is not proof of least privilege: ownership, host authorization and resource access still matter. dMSA support depends on the Windows Server version.
+
+**Concept diagram:** Application owner → Managed identity → Business resource
 
 **Worked example:** Fictional evidence: a legacy application has an owner but no current rotation evidence; a managed service account has broad business-resource access without justification. Review lifecycle and permission scope as separate observations. Use metadata instead of collecting actual passwords.
 
@@ -529,6 +629,21 @@ Further reading: [AD account governance](https://learn.microsoft.com/windows/sec
 **Hardening and retest:** Restrict protected-account administration; verify expected access without altering production policy.
 
 **Exercise:** Explain why an ordinary OU delegation is not sufficient evidence for a protected account.
+
+**Protected accounts versus Protected Users**
+
+AdminSDHolder provides a reference security descriptor for certain protected administrative objects. This behavior is distinct from the Protected Users security group and its authentication protections. Ordinary OU delegation assumptions can be inappropriate for protected accounts. Verify the protected-object classification and approved effective permissions rather than relying on an account's name.
+
+**Concept diagram:** Protected object → Managed security descriptor → Administrative authorization
+
+**Worked example:** An approved helpdesk permission works for an employee but not for a privileged account. Review the actual protected-object designation and business requirement. Do not weaken administrative safeguards to make an ordinary workflow succeed.
+
+**Knowledge check:** Are AdminSDHolder and Protected Users the same protection?
+
+**Answer:** No. One relates to protected-object permissions; the other provides specific authentication safeguards.
+
+- [Protected accounts and groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
+- [Protected Users security group](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 
 [Node reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../textbook/04-ad-assessment.md)
 
@@ -644,6 +759,8 @@ Further reading: [Certificate security posture](https://learn.microsoft.com/defe
 
 Certificate templates define issuance and purpose constraints. Enterprise CA settings, template settings and relying-party validation form separate parts of the trust system. A template marked risky by a security product requires validation of the current configuration, publication, effective enrollment scope and patch context. Microsoft distinguishes ownership problems and enrollment-policy problems in its posture assessments; they should not be reported as a single interchangeable weakness.
 
+**Concept diagram:** Certificate policy → CA issuance → Relying-party validation
+
 **Worked example:** Fictional evidence: an authentication template has an obsolete owner and the CA team cannot supply current issuance records. Report the ownership defect and audit evidence gap separately. Remediation should preserve legitimate enrollment and authentication; a successfully issued certificate alone is not proof of successful account access.
 
 **Knowledge check:** Why is a certificate scanner's finding not proof of account compromise?
@@ -706,6 +823,8 @@ Further reading: [Certificate security posture](https://learn.microsoft.com/defe
 
 AD CS audit visibility depends on CA audit configuration and event collection. Certificate request and issuance events describe different lifecycle actions and must be correlated using the issuing CA and request context. Enrollment endpoints are also separate security surfaces: review their authentication configuration and protected transport with service owners. A missing event can mean the audit category, forwarding or retention is incomplete.
 
+**Concept diagram:** Approved request → CA audit → Central monitoring
+
 **Worked example:** Fictional evidence: a legitimate request appears in CA records, but the central SIEM has no corresponding issuance event. Investigate the source audit, forwarding, parsing and retention before declaring an incident. Record the approved normal enrollment test and expected evidence.
 
 **Knowledge check:** Can a CA issuance event establish that a certificate was used for sign-in?
@@ -734,6 +853,23 @@ Further reading: [Certificate security posture](https://learn.microsoft.com/defe
 **Hardening and retest:** Validate applicability, assign remediation owners and retest ordinary enrollment.
 
 **Exercise:** Classify a fictional certificate assessment as confirmed, not applicable or insufficient evidence.
+
+**Certificate assessment and evidence completeness**
+
+Microsoft Defender for Identity distinguishes template and CA-related posture assessments. Template ownership, enrollment policy, CA configuration, endpoint security and identity mapping are separate controls. Sensor coverage and configuration determine which assessments are available. A scanner warning requires a scoped review, not an automatic compromise claim.
+
+**Concept diagram:** CA and template inventory → Posture observation → Independent validation
+
+**Worked example:** A fictional report identifies an obsolete template owner and has no results for a second CA. Validate ownership against the approved business owner. Mark the second CA as an assessment coverage gap and retest legitimate issuance after approved remediation.
+
+**Knowledge check:** Does a clean posture dashboard prove every CA is secure?
+
+**Answer:** No. Verify scope, sensor coverage, applicability and effective configuration.
+
+- [Certificate security posture](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+- [Identity posture assessments](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment)
+
+Related study: [CS-027](../case-studies/REAL-WORLD-INDEX.md).
 
 [Node reference](https://learn.microsoft.com/defender-for-identity/security-posture-assessments/certificates) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
 
@@ -773,6 +909,21 @@ Further reading: [Certificate security posture](https://learn.microsoft.com/defe
 
 **Exercise:** Draw a fictional admin workflow and identify approved device and role boundaries.
 
+**Privileged workstations and administrative tiers**
+
+The AD tier model separates administrative identities, trusted workstations and managed assets. Intermediate management infrastructure can inherit sensitive trust dependencies. A dedicated privileged workstation is useful only when the actual administrative workflow respects the boundary. Assess identity use and management routes alongside endpoint configuration.
+
+**Concept diagram:** Dedicated identity → Trusted admin workstation → Tier-matched resource
+
+**Worked example:** A directory administrator owns a hardened workstation but routinely performs privileged work from a general-purpose computer. Record the difference between available protective infrastructure and actual practice. Check approved operational workflows and access evidence.
+
+**Knowledge check:** Does deployment of a PAW alone prove effective tier separation?
+
+**Answer:** No. Identities, management devices, intermediate systems and resource scope must follow the intended boundary.
+
+- [AD DS tier model](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model)
+- [Securing domain controllers](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack)
+
 [Node reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
 
 Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack) · [Windows audit coverage](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
@@ -794,6 +945,8 @@ Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us
 **Identity detection: distinguish facts from hypotheses**
 
 Windows security events are generated according to the audit policy and, for some directory operations, object auditing. Event 4662 denotes a directory-object operation; event 5136 describes directory-object modification. They are not attack signatures by themselves. Group events, logon records, endpoint alerts and cloud audit should be joined by time, actor, resource and approved administrative context. Forwarding and parser coverage must be tested.
+
+**Concept diagram:** Source event → Collection & normalization → Analyst decision
 
 **Worked example:** Fictional evidence: an unexplained 5136 event occurs just after a failed logon. Adjacent timestamps alone do not demonstrate causation. Retrieve the relevant object context and change ticket, check time normalization and retain competing explanations. Escalate if privileged scope or supporting evidence warrants it.
 
@@ -827,6 +980,8 @@ Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us
 **Forest recovery is a trust-restoration problem**
 
 An AD recovery plan should contain topology, DC roles, backup status, trust relationships and accountable teams. Microsoft recommends regular practice, at least annually. Recovery decisions depend on the actual incident and whether backups are trustworthy; the standard recovery guide is not a complete incident-response prescription for a compromised forest. Coordinate identity incident specialists and business owners before asserting that restored services are safe.
+
+**Concept diagram:** Known-good backup → Supported restoration → Independent acceptance
 
 **Worked example:** Fictional evidence: the backup console reports success, but the organization has no isolated restore test. Record backup creation separately from recoverability. Define acceptance tests for directory service health, DNS, normal authentication and critical application dependencies. Document independent approval.
 
@@ -875,6 +1030,21 @@ Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us
 **Hardening and retest:** Define required log coverage and test it periodically.
 
 **Exercise:** Given a fictional CA test event absent from the SIEM, list collection stages to validate.
+
+**Audit policy and collection validation**
+
+Windows audit categories determine which events are generated. Directory object operations may also require appropriate object auditing. Forwarding, retention, parsing and sensor coverage add further dependencies. A security team should establish the expected visibility of ordinary approved events before interpreting an absence of telemetry.
+
+**Concept diagram:** Source audit → Forwarding and parsing → Verified central event
+
+**Worked example:** An approved group membership change appears in Event Viewer but not in the central SIEM. The source record exists; central collection has not been verified. Review forwarding and parsing independently and record the unresolved visibility issue.
+
+**Knowledge check:** Can a SIEM with no alerts establish that unauthorized changes did not occur?
+
+**Answer:** No. Audit coverage and detection logic must be validated independently.
+
+- [Windows event auditing](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
+- [Advanced audit policy](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration)
 
 [Node reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
 
@@ -933,6 +1103,8 @@ Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us
 **Credential Guard: what it protects and what it cannot establish**
 
 Credential Guard uses virtualization-based isolation to protect supported authentication secrets. Microsoft documents default enablement on eligible Windows 11 and Windows Server 2025 systems, subject to deployment conditions. It does not turn a DC into a trusted endpoint after compromise, and it does not replace protection for directory databases, backups, privileged identities or application credentials. Verify actual configuration rather than inferring protection from the OS version.
+
+**Concept diagram:** Managed endpoint → VBS isolation → Protected authentication
 
 **Worked example:** Fictional evidence: one managed workstation has verified VBS and Credential Guard state; a second has an OS that supports the feature but no effective-state evidence. Classify the second as unknown rather than compliant. Compare security controls against the approved endpoint inventory.
 
@@ -1030,6 +1202,24 @@ Further reading: [Domain controller hardening](https://learn.microsoft.com/en-us
 
 **Exercise:** Map a fictional on-premises OU to a test tenant scope without provisioning or changing a real tenant.
 
+**Synchronization versus authentication**
+
+Microsoft Entra Connect Sync and Cloud Sync synchronize selected identity information. Password hash synchronization, pass-through authentication and federation are separately configured sign-in methods with different service dependencies. A synchronized account does not establish that all recent changes have already reached the cloud. Review attribute authority, synchronization scope, service health and the actual authentication method.
+
+**Concept diagram:** Source directory → Synchronization → Cloud directory
+
+**Worked example:** An employee attribute changes in AD but has not appeared in the cloud tenant. Investigate approved synchronization scope and timing before concluding that the cloud identity was altered improperly. Maintain independently protected cloud emergency access.
+
+**Knowledge check:** Does healthy synchronization prove federation or sign-in service health?
+
+**Answer:** No. Authentication and directory synchronization have different functions and dependencies.
+
+- [Hybrid authentication methods](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn)
+- [Password hash synchronization](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs)
+- [Hybrid resilience](https://learn.microsoft.com/en-us/entra/architecture/resilience-in-hybrid)
+
+Related study: [CS-023](../case-studies/REAL-WORLD-INDEX.md).
+
 [Node reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/HYBRID-RECOVERY.md)
 
 Further reading: [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Entra identity governance](https://learn.microsoft.com/en-us/entra/id-governance/best-practices-secure-id-governance)
@@ -1047,6 +1237,23 @@ Further reading: [Entra security architecture](https://learn.microsoft.com/en-us
 **Hardening and retest:** Protect federation administration and coordinate provider-supported recovery.
 
 **Exercise:** Explain why restoring an application does not establish restored federation trust.
+
+**Federated identity and application availability**
+
+Federated authentication relies on a configured trusted identity provider to validate sign-in. That trust is distinct from synchronization and application resource authorization. A resilient design records provider integrity, signing-trust governance, monitoring and independent recovery. Changing authentication architecture requires approved design and compatibility review.
+
+**Concept diagram:** Federation provider → Trusted identity assertion → Cloud resource
+
+**Worked example:** A fictional federation service is unavailable, while a cloud application remains operational. Distinguish application health from the ability of users and administrators to authenticate. Review the approved continuity design before making changes.
+
+**Knowledge check:** Does a healthy cloud application demonstrate that its federation provider is healthy?
+
+**Answer:** No. The application and its authentication service have separate dependencies.
+
+- [Hybrid authentication methods](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn)
+- [Hybrid resilience](https://learn.microsoft.com/en-us/entra/architecture/resilience-in-hybrid)
+
+Related study: [CS-022](../case-studies/REAL-WORLD-INDEX.md).
 
 [Node reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/08-hybrid.md)
 
@@ -1100,6 +1307,8 @@ Further reading: [Entra identity governance](https://learn.microsoft.com/en-us/e
 
 An application object defines an application; a service principal represents its instance in a directory. Delegated permissions operate with user context, while application permissions authorize the application independently of a signed-in user. Credential type and role scope are separate concerns. An accountable owner, justified permissions and resource-side activity are essential evidence; a user password reset is not a complete app-identity incident response.
 
+**Concept diagram:** Application registration → Tenant service principal → API authorization
+
 **Worked example:** Fictional evidence: an inventory application has an owner and requires read-only access, but its recorded permissions are broader. Identify the business owner and approved requirement before changing grants; verify application function and resource audit after approved remediation.
 
 **Knowledge check:** Why must app-only authorization be reviewed during a user identity incident?
@@ -1134,6 +1343,8 @@ Further reading: [Entra identity governance](https://learn.microsoft.com/en-us/e
 
 Authentication strengths in Conditional Access describe which supported methods satisfy a policy requirement. Enrollment counts do not prove that a particular application requires that method. Review policy assignment, resource scope, report-only status, exclusions and actual sign-in evaluation. An emergency access design must remain usable during an authentication outage.
 
+**Concept diagram:** Registered identity → Applied authentication policy → Resource sign-in
+
 **Worked example:** Fictional evidence: all users are registered for a second factor, but the sensitive application is excluded from the relevant policy. The registration metric can pass while enforcement coverage remains a gap. Review the application scope before reporting effective protection.
 
 **Knowledge check:** Can MFA registration be reported as phishing-resistant MFA enforcement?
@@ -1166,6 +1377,8 @@ Further reading: [Entra security architecture](https://learn.microsoft.com/en-us
 **Device-code authorization and authentication-flow policy**
 
 The OAuth device authorization flow supports devices with constrained input. It is a legitimate flow, distinct from ordinary interactive browser sign-in. The security review concerns whether use is justified, whether the applicable policy covers the flow, and what actual sign-in telemetry shows. A policy in report-only state provides an evaluation, not an enforcement result. Do not infer a malicious session merely from the protocol name.
+
+**Concept diagram:** Approved device client → Identity provider → Authorized application
 
 **Worked example:** Fictional evidence: a business application legitimately needs device authorization, while another has no documented owner or requirement. Review policy scope and actual activity. Any restriction should be staged with application owners and approved compatibility tests.
 
@@ -1254,6 +1467,23 @@ Web session credentials represent an authenticated context and may remain usable
 - [MITRE T1550](https://attack.mitre.org/techniques/T1550/)
 - [Application security operations](https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications)
 
+**Continuous access evaluation and session containment**
+
+Continuous access evaluation allows supported resources and clients to respond to critical identity events. The actual enforcement effect depends on resource and client support. Sign-in, token validity and resource authorization are separate evidence categories. Avoid promising universal immediate session termination after an administrative action.
+
+**Concept diagram:** Identity event → Supported session evaluation → Resource enforcement
+
+**Worked example:** An account is contained but one application owner has not verified whether the affected session has ended. Record containment at that resource as unknown until its observed behavior is established.
+
+**Knowledge check:** Does a revocation request prove every application session has ended?
+
+**Answer:** No. Validate actual resource behavior and supported session enforcement.
+
+- [Continuous access evaluation](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation)
+- [Resilience with CAE](https://learn.microsoft.com/en-us/entra/architecture/resilience-with-continuous-access-evaluation)
+
+Related study: [CS-016](../case-studies/REAL-WORLD-INDEX.md).
+
 [Node reference](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation-workload) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
 
 Further reading: [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Entra identity governance](https://learn.microsoft.com/en-us/entra/id-governance/best-practices-secure-id-governance)
@@ -1286,6 +1516,8 @@ Additional cloud roles may change what a principal can administer. This is disti
 **Privileged identity: eligibility versus effective role access**
 
 PIM can manage eligible and active assignments, time constraints and activation requirements. An eligible assignment does not necessarily grant active permissions at a given time. Directory roles and resource roles have separate scopes. Monitor privileged accounts, role changes and authentication-method updates together with documented authorization. Emergency accounts require separate protected access and monitoring.
+
+**Concept diagram:** Eligible assignment → Authorized activation → Scoped role access
 
 **Worked example:** Fictional evidence: an administrator has a time-bound eligible role; another has a permanent active role without a current business justification. Record the assignment type and scope. Validate approved remediation and ensure independent emergency access remains available.
 
@@ -1331,6 +1563,8 @@ Unauthorized credentials added to cloud identities can undermine the lifecycle o
 
 Consent authorizes a defined permission, not every possible action of an application. Delegated grants and app-only grants have different contexts. Review the application object and tenant-local service principal, approved purpose, grants and ownership. Permission changes and credential lifecycle events deserve monitoring; legitimate app activity must be distinguished from unexpected behavior by resource and business context.
 
+**Concept diagram:** Business authorization → Consent grant → Resource enforcement
+
 **Worked example:** Fictional evidence: an application requests a permission unrelated to its stated purpose. Document the permission category and business justification. With the owner, establish whether the grant is approved, remove unjustified access through change control, and verify normal function afterward.
 
 **Knowledge check:** Does removing an application owner automatically revoke its existing permissions?
@@ -1360,6 +1594,21 @@ Further reading: [Entra security architecture](https://learn.microsoft.com/en-us
 
 **Exercise:** Review a fictional guest roster containing an expired project and an active partner.
 
+**External identity and cross-tenant claims**
+
+Cross-tenant access settings govern inbound and outbound collaboration with other Microsoft Entra organizations. Configured policies can accept specific partner MFA or device claims. This does not independently grant access to every local resource. External identities require ownership, justified access and a lifecycle review.
+
+**Concept diagram:** Partner identity → Cross-tenant trust policy → Local resource authorization
+
+**Worked example:** A contractor's project has ended but their guest identity remains. Determine whether current resource access is still justified, inspect applicable partner settings and coordinate approved lifecycle action. Avoid assuming that the object alone proves active access.
+
+**Knowledge check:** Does accepting a partner MFA claim grant access to all local resources?
+
+**Answer:** No. Authentication assurance and resource authorization remain separate.
+
+- [Cross-tenant access](https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview)
+- [Conditional Access for external users](https://learn.microsoft.com/en-us/entra/external-id/authentication-conditional-access)
+
 [Node reference](https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
 
 Further reading: [Entra security architecture](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Entra identity governance](https://learn.microsoft.com/en-us/entra/id-governance/best-practices-secure-id-governance)
@@ -1377,6 +1626,21 @@ Further reading: [Entra security architecture](https://learn.microsoft.com/en-us
 **Hardening and retest:** Use supported device governance and verify policy evaluation rather than relying on registration alone.
 
 **Exercise:** Classify a fictional registered device with unknown compliance as insufficient evidence.
+
+**Device identity, management and compliance**
+
+Registration and join establish device identity relationships; compliance is a separate evaluation under applicable management policy. Conditional Access can evaluate supported device claims. External tenant claim trust is configurable. Report registration, management, compliance and effective sign-in outcomes separately.
+
+**Concept diagram:** Device identity → Compliance evaluation → Applied access policy
+
+**Worked example:** A personally owned device is registered, but its compliance evidence is missing. Mark the compliance result unknown and inspect actual sign-in policy evaluation for the business resource.
+
+**Knowledge check:** Does registration establish that a device is compliant?
+
+**Answer:** No. Registration, management and compliance are separate states.
+
+- [Identity and device access configurations](https://learn.microsoft.com/en-gb/security/zero-trust/zero-trust-identity-device-access-policies-overview)
+- [External identity Conditional Access](https://learn.microsoft.com/en-us/entra/external-id/authentication-conditional-access)
 
 [Node reference](https://learn.microsoft.com/en-us/entra/identity/devices/overview) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
 
@@ -1399,6 +1663,8 @@ Further reading: [Entra security architecture](https://learn.microsoft.com/en-us
 **Emergency access without shared dependencies**
 
 Emergency access accounts are a distinct recovery safeguard for tenant administration when ordinary identity infrastructure is unavailable. Microsoft recommends monitoring their sign-ins. An organization must protect these accounts without making recovery depend on the same unavailable services or administrative workflow. Confirm ownership, monitoring, independently protected authentication and a documented authorized test.
+
+**Concept diagram:** Recovery owner → Independent authentication → Tenant administration
 
 **Worked example:** Fictional evidence: an emergency account depends on the same federation system as ordinary privileged accounts. Review the recovery design and test access using approved procedures. Record alerts and owner acknowledgement without recording sensitive recovery credentials.
 
