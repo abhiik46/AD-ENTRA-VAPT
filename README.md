@@ -62,3 +62,11 @@ Both lab and practicum experiences are embedded in the [interactive portal](docs
 Twelve conceptual maps with 48 selectable nodes and 36 labeled trust relationships. Includes search, track filters, zoom, keyboard navigation, dark/light mode, evidence review, remediation and browser-local progress. These are fictional architectural maps, not executable attack chains or automated analysis of a real environment. The supplied reference site could not be retrieved; the design is original and based on Microsoft exposure and governance documentation.
 
 Live site (requires configured Pages): https://abhiik46.github.io/AD-ENTRA-VAPT/identity-atlas.html
+
+## AD Graph Studio
+
+[Graph Studio HTML](docs/ad-graph.html) · [Concept reference](docs/AD-GRAPH.md)
+
+A standalone connected educational risk graph with 24 concepts, 32 relationships and six knowledge domains. Click a node for technical context, risk, evidence, detection, controls and a synthetic exercise. Includes neighborhood view, search, filters, zoom, relationship labels, themes and browser-local review progress. Relationships are conceptual, not an executable attack chain or proof of reachability.
+
+**Offline:** download `docs/ad-graph.html` from GitHub using its Raw/download control, save it as HTML and open in your browser. No server or dependencies are needed. **Hosted:** https://abhiik46.github.io/AD-ENTRA-VAPT/ad-graph.html (requires Pages deployment).
