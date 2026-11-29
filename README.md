@@ -41,3 +41,7 @@ A local Markdown link-check workflow is configured; execution has not been verif
 ## Technical cheatsheet library
 
 [Browse eight technical cheatsheets](cheatsheets/README.md) or use the [interactive portal](docs/index.html), including full-text search, in-page reading, code copying and local progress tracking. The new guides are based on Microsoft documentation and independent educational explanations. Exercises remain unexecuted; verify settings and licensing for your environment.
+
+## Real-world identity incident atlas
+
+[Explore 54 public incident and campaign studies](case-studies/REAL-WORLD-INDEX.md): 27 AD DS, 19 Entra and 8 hybrid entries. The [interactive portal](docs/index.html#incidents) includes search, track and type filters and expandable incident explanations. Each entry separates reported facts from defensive investigation, hardening and classroom exercises. Source review includes indexed extracts and selected article text; case studies are not full forensic reconstructions.
