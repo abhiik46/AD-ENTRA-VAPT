@@ -33,3 +33,7 @@ Initial curriculum and assessment reference published. Daily textbook chapters, 
 - [Quality and release gates](QUALITY.md)
 
 A local Markdown link-check workflow is configured; execution has not been verified. GitHub Pages hosting, full ZIP migration and external URL validation remain pending.
+
+## AD CS specialism
+- [AD CS field guide](textbook/ADCS-FIELD-GUIDE.md)
+- [28-project AD CS tooling and research catalog](research/ADCS-TOOLS.md)
