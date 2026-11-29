@@ -1,0 +1,55 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const url = name=>pathToFileURL(path.resolve('docs',name)).href;
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try {
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url('index.html'));await page.waitForURL('**/ad-graph.html');
+ await page.locator('#network .node').first().waitFor();
+ assert.equal(await page.locator('#network .node').count(),56);
+ assert.equal(await page.locator('#motion').getAttribute('aria-pressed'),'true');
+ const initial=await page.locator('#network .node').first().getAttribute('transform');
+ await page.waitForFunction(x=>document.querySelector('#network .node').getAttribute('transform')!==x,initial);
+ await page.locator('#motion').click();
+ assert.equal(await page.locator('#motion').getAttribute('aria-pressed'),'false');
+ const node=page.locator('#network .node').first();
+ const rect=await node.boundingBox();
+ if(rect&&rect.x>=0&&rect.y>=0&&rect.x+rect.width<1440&&rect.y+rect.height<900){
+   await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+   await page.mouse.down();await page.mouse.move(rect.x+rect.width/2+35,rect.y+rect.height/2+20,{steps:5});await page.mouse.up();
+   assert.notEqual(await node.getAttribute('transform'),null);
+ }
+ await page.goto(url('ad-graph.html')+'#kerberos');
+ await page.locator('#deepPanel').waitFor({state:'visible'});
+ assert.match(await page.locator('#detailTitle').innerText(),/Kerberos/i);
+ assert.match(await page.locator('#threatTitle').innerText(),/Kerberoasting/);
+ await page.locator('#focus').click();
+ assert(await page.locator('#network .node').count()<56);
+ await page.locator('#review').check();
+ assert.match(await page.locator('#totalReviewed').innerText(),/1\/56/);
+ await page.locator('#review').uncheck();
+ await page.goto(url('ad-graph.html')+'#apps');
+ await page.locator('#deepCase').waitFor({state:'visible'});
+ assert.match(await page.locator('#deepCase').getAttribute('href'),/case=CS-002/);
+ await page.locator('#deepCase').click();
+ await page.waitForURL('**/library.html?case=CS-002#incidents');
+ assert.equal(await page.locator('#incident-CS-002').getAttribute('open'),'');
+ assert.equal(await page.locator('#incidentList details').count(),1);
+ await page.goto(url('index.html')+'#practical-labs');await page.waitForURL('**/library.html#practical-labs');
+ assert.equal(await page.locator('#labList details').count(),8);
+ assert.deepEqual(errors,[]);
+ const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ const mobileErrors=[];mobile.on('pageerror',e=>mobileErrors.push(e.message));
+ await mobile.goto(url('ad-graph.html')+'#kerberos');
+ assert.equal(await mobile.locator('#motion').getAttribute('aria-pressed'),'false');
+ assert.match(await mobile.locator('#graphTitle').innerText(),/Neighborhood/);
+ assert(await mobile.locator('#network .node').count()>1);
+ assert.equal(await mobile.locator('#detailTitle').innerText(),'Kerberos');
+ assert.deepEqual(mobileErrors,[]);
+ console.log('Browser smoke checks passed: default animation, pause, node inspection, case navigation, library routing, review state and reduced-motion mobile view.');
+ } finally {await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
