@@ -1,6 +1,6 @@
 # Hybrid real-world incident studies
 
-7 documented incidents or campaigns. Source summaries are paraphrased from public reporting (some based on indexed excerpts); recommendations and exercises are original defensive analysis, not historical facts. No lab replay is required.
+8 documented incidents or campaigns. Source summaries are paraphrased from public reporting (some based on indexed excerpts); recommendations and exercises are original defensive analysis, not historical facts. No lab replay is required.
 
 - CS-020: Solorigate — SolarWinds identity exposure
 - CS-021: FoggyWeb — AD FS backdoor
@@ -9,6 +9,7 @@
 - CS-024: Storm-0501 — cloud ransomware evolution
 - CS-025: Octo Tempest — cross-environment extortion
 - CS-026: Octo Tempest — later cross-industry activity
+- CS-053: Peach Sandstorm — identity espionage
 
 ## CS-020 — Solorigate — SolarWinds identity exposure
 
@@ -175,3 +176,27 @@ Using fictional records, distinguish the reported fact from the technical interp
 
 ### Source and limitations
 [Original report](https://www.microsoft.com/en-us/security/blog/2025/07/16/protecting-customers-from-octo-tempest-attacks-across-multiple-industries/). Public reporting is selective; the named victim, exact configuration and complete impact may not be disclosed. Report year is publication year, not necessarily occurrence year.
+
+---
+
+## CS-053 — Peach Sandstorm — identity espionage
+
+**Hybrid | Campaign | Report year 2023**
+
+### What was reported
+Microsoft reported password-spray activity and Entra reconnaissance in a subset of successful compromises. It also reported a separate federation-related compromise within the campaign; outcomes varied among victims.
+
+### Core technical concept: Cloud account assurance and federation integrity
+A tenant account has a distinct privilege and resource scope, and federation is a separate source of authentication trust. A successful account compromise does not necessarily imply that the federation provider was compromised.
+
+### Defensive investigation (proposed)
+Entra sign-in results, risk detections, privileged role and application audits, federation service integrity and Azure resource audit. Establish scope, correlate timestamps and preserve evidence privately. Unknown evidence is not a pass.
+
+### Containment, hardening and retest (proposed)
+Enforce phishing-resistant authentication, remove obsolete accounts and privileges, monitor federation and cloud administrative changes, and investigate the scope of each confirmed compromise independently. Record control owner, expected result and actual retest evidence.
+
+### Classroom exercise
+Create a synthetic evidence matrix with a confirmed observation, a plausible inference and an unknown. Explain why the distinction affects incident response and identify a measurable recovery test.
+
+### Source and limitations
+[Original report](https://www.microsoft.com/en-us/security/blog/2023/09/14/peach-sandstorm-password-spray-campaigns-enable-intelligence-collection-at-high-value-targets/). Report year refers to publication; full forensic records are not public.
