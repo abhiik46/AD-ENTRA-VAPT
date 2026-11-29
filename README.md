@@ -76,3 +76,7 @@ A standalone connected educational risk graph with 56 concepts, 82 relationships
 [Source audit and gap analysis](docs/GRAPH-SOURCE-REVIEW.md) · [Expanded technical reference](docs/AD-GRAPH.md) · [Interactive graph](docs/ad-graph.html)
 
 56 original concepts, 82 conceptual relationships, six domains, browser-local evidence statuses and notes, and personal review export. The supplied JSON was analyzed without redistributing its operational commands. Download the standalone HTML to run without Pages.
+
+### Graph Studio V3
+
+The graph now includes expandable domain clusters, a spring-relaxed network, draggable nodes, synchronized optional floating motion, minimap, fullscreen and layout reset. Six selected nodes feature additional source-checked technical explanations and knowledge checks. The default network and each of the six domain layouts passed numerical checks for non-overlapping node boxes and valid coordinates; JavaScript syntax also passed. The new `scripts/check_graph.cjs` is included in the documentation workflow. Workflow execution and real-browser interaction are not yet verified. The 56-node graph remains an educational concept network, not a live attack path or exploitability engine.
