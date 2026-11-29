@@ -67,6 +67,12 @@ Live site (requires configured Pages): https://abhiik46.github.io/AD-ENTRA-VAPT/
 
 [Graph Studio HTML](docs/ad-graph.html) · [Concept reference](docs/AD-GRAPH.md)
 
-A standalone connected educational risk graph with 24 concepts, 32 relationships and six knowledge domains. Click a node for technical context, risk, evidence, detection, controls and a synthetic exercise. Includes neighborhood view, search, filters, zoom, relationship labels, themes and browser-local review progress. Relationships are conceptual, not an executable attack chain or proof of reachability.
+A standalone connected educational risk graph with 56 concepts, 82 relationships and six knowledge domains. Click a node for technical context, risk, evidence, detection, controls and a synthetic exercise. Includes neighborhood view, search, filters, zoom, relationship labels, themes and browser-local review progress. Relationships are conceptual, not an executable attack chain or proof of reachability.
 
 **Offline:** download `docs/ad-graph.html` from GitHub using its Raw/download control, save it as HTML and open in your browser. No server or dependencies are needed. **Hosted:** https://abhiik46.github.io/AD-ENTRA-VAPT/ad-graph.html (requires Pages deployment).
+
+### Graph Studio v2 — source-informed expansion
+
+[Source audit and gap analysis](docs/GRAPH-SOURCE-REVIEW.md) · [Expanded technical reference](docs/AD-GRAPH.md) · [Interactive graph](docs/ad-graph.html)
+
+56 original concepts, 82 conceptual relationships, six domains, browser-local evidence statuses and notes, and personal review export. The supplied JSON was analyzed without redistributing its operational commands. Download the standalone HTML to run without Pages.
