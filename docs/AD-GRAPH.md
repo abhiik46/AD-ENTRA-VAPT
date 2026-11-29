@@ -1,8 +1,8 @@
-# AD identity risk graph studio
+# AD Graph Studio v2 — technical concept reference
 
-Original learning graph: 24 concept nodes and 32 undirected, labeled architectural or control relationships. This is not a real environment graph, reachability calculator or operational exploitation sequence. Each node contains technical context, risk, evidence, detection, remediation and a synthetic exercise. Sources were consulted for the defensive content. The Serioton AD-Tools README was reviewed for topic organization and tool isolation recommendations; no offensive tool usage or install commands were copied. Find My Attack Path could not be retrieved, so no comparative claims are made.
+56 original concept nodes and 82 undirected architectural/control relationships. These are educational and defensive relationships, not an executable attack sequence, reachability proof or automated assessment. Every node contains six explanatory fields and two reading references. The interactive version includes notes, evidence status, review tracking and JSON export. Notes must not contain real secrets or client evidence.
 
-[Open graph studio HTML](ad-graph.html)
+[Open standalone graph](ad-graph.html)
 
 ## Foundation
 
@@ -20,7 +20,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Draw a fictional two-domain forest and verify both domains are represented in an approved inventory.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/02-directory.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/02-directory.md)
 
 ### DNS & time
 
@@ -36,7 +36,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** In an isolated lab compare expected DNS service records and time source to client observations.
 
-[Official reference](https://learn.microsoft.com/en-us/defender-for-identity/investigate-domain) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/investigate-domain) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
 
 ### Domain controllers
 
@@ -52,7 +52,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Review a fictional DC baseline and identify missing integrity and recovery evidence.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
 
 ### Directory replication
 
@@ -68,7 +68,55 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare two synthetic replication summaries and classify a missing result as unknown.
 
-[Official reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
+
+### Asset & scope inventory
+
+**How it works:** An identity assessment begins with a dated forest, domain, tenant and asset inventory. A graph represents only its collection scope.
+
+**Risk:** Incomplete inventory hides gaps; missing evidence must not be interpreted as a passing control.
+
+**Evidence:** Approved asset list, owners, collection time, exclusions and collection coverage.
+
+**Detection:** Reconcile evidence sources with inventory; report unmonitored assets separately.
+
+**Hardening and retest:** Assign owners and review scope at each assessment.
+
+**Exercise:** Given five fictional DCs and reports for four, record four covered and one unknown.
+
+[Reference](https://learn.microsoft.com/en-ca/defender-for-identity/security-assessment) · [Academy guide](../assessment/ENTERPRISE-PRACTICUM.md)
+
+### Graph evidence quality
+
+**How it works:** A graph edge is a relationship claim, not necessarily a verified access path. Separate dependencies, observations and inferred relationships.
+
+**Risk:** Stale or differently scoped data can produce false conclusions.
+
+**Evidence:** Relationship definition, date, source, scope and independent evidence.
+
+**Detection:** Check whether source data is complete and corroborated.
+
+**Hardening and retest:** Store confidence and time with each observation; retest after changes.
+
+**Exercise:** Classify a fictional relationship as documented, inferred or unknown and justify it.
+
+[Reference](https://learn.microsoft.com/en-ca/defender-for-identity/security-assessment) · [Academy guide](../assessment/ENTERPRISE-PRACTICUM.md)
+
+### Forest & external trust governance
+
+**How it works:** Trust relationships support authentication across administrative boundaries. Trust configuration and actual resource authorization are separate.
+
+**Risk:** Unnecessary or poorly governed trusts expand dependencies and complicate incident response.
+
+**Evidence:** Trust inventory, owner, approved purpose, boundaries, review date and applicable policy.
+
+**Detection:** Review trust configuration changes against change control and authentication context.
+
+**Hardening and retest:** Review trust necessity, monitor configuration and document recovery boundaries.
+
+**Exercise:** Draw two fictional forests and explain which evidence is needed to establish authorized access.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/02-directory.md)
 
 ## Authentication
 
@@ -86,7 +134,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Explain a normal test sign-in using fictional ticket-request records without extracting ticket material.
 
-[Official reference](https://attack.mitre.org/detectionstrategies/DET0174/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+[Reference](https://attack.mitre.org/detectionstrategies/DET0174/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
 
 ### NTLM & legacy auth
 
@@ -102,7 +150,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Classify three fictional applications by known or unknown NTLM dependency.
 
-[Official reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+[Reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
 
 ### LDAP signing
 
@@ -118,7 +166,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare an approved policy baseline against fictional resultant policy evidence.
 
-[Official reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
 
 ### SMB integrity
 
@@ -134,7 +182,39 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare synthetic client and server signing records; explain why signing is not authorization.
 
-[Official reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+[Reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+
+### Kerberos preauthentication
+
+**How it works:** Preauthentication contributes to initial Kerberos identity assurance. Account exceptions and encryption policy require separate review.
+
+**Risk:** Obsolete exceptions and weak account governance can undermine assurance.
+
+**Evidence:** Approved exception list, supported DC build, policy and normal test authentication records.
+
+**Detection:** Review TGT request events with current event schema and audit configuration; a single event is not proof.
+
+**Hardening and retest:** Review exceptions and maintain supported account and encryption policy.
+
+**Exercise:** Compare fictional normal TGT events with approved account policy.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
+
+### Remote administration boundaries
+
+**How it works:** RDP, WinRM, WMI and SMB serve distinct legitimate management purposes; authentication does not automatically authorize remote administration.
+
+**Risk:** Excessive remote administration expands the impact of an identity compromise.
+
+**Evidence:** Management service inventory, firewall policy, approved admins and endpoint baseline.
+
+**Detection:** Correlate remote logons with device identity and approved maintenance windows.
+
+**Hardening and retest:** Use dedicated management networks and protected administrator identities.
+
+**Exercise:** Compare two fictional maintenance sessions and identify which lacks authorization.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/AUTHENTICATION-REFERENCE.md)
 
 ## Governance
 
@@ -152,7 +232,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Classify fictional accounts as active, obsolete or insufficient evidence.
 
-[Official reference](https://attack.mitre.org/techniques/T1098/) · [Academy guide](../textbook/10-governance.md)
+[Reference](https://attack.mitre.org/techniques/T1098/) · [Academy guide](../textbook/10-governance.md)
 
 ### Groups & membership
 
@@ -168,7 +248,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare fictional approval records with membership evidence and explain one discrepancy.
 
-[Official reference](https://attack.mitre.org/techniques/T1098/) · [Academy guide](../textbook/04-ad-assessment.md)
+[Reference](https://attack.mitre.org/techniques/T1098/) · [Academy guide](../textbook/04-ad-assessment.md)
 
 ### Directory ACLs
 
@@ -184,7 +264,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Explain why a single permission entry does not establish effective access.
 
-[Official reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../textbook/04-ad-assessment.md)
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../textbook/04-ad-assessment.md)
 
 ### Group Policy
 
@@ -200,7 +280,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Use the academy's harmless test GPO lab to compare intended and actual settings.
 
-[Official reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
+[Reference](https://attack.mitre.org/mitigations/M1015/) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
 
 ### Service accounts
 
@@ -216,7 +296,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Assign owners and review dates to a fictional service-account inventory.
 
-[Official reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../textbook/10-governance.md)
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure) · [Academy guide](../textbook/10-governance.md)
 
 ### Windows LAPS
 
@@ -232,7 +312,103 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Classify fictional devices using rotation metadata only.
 
-[Official reference](https://attack.mitre.org/mitigations/M1043/) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
+[Reference](https://attack.mitre.org/mitigations/M1043/) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
+
+### Delegation governance
+
+**How it works:** Kerberos delegation supports service workflows acting in a scoped delegated context. Different delegation models have different requirements.
+
+**Risk:** Obsolete or excessive delegation undermines intended privilege separation.
+
+**Evidence:** Service owner, delegation purpose and scope, approval record and dependencies.
+
+**Detection:** Review unexpected delegation changes with directory audit and service context.
+
+**Hardening and retest:** Remove obsolete delegation through approved change and validate service function.
+
+**Exercise:** Compare three fictional service delegation approvals against current business needs.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/04-ad-assessment.md)
+
+### Protected account governance
+
+**How it works:** Protected administrative groups and accounts have special security descriptor management, including AdminSDHolder and SDProp.
+
+**Risk:** Unauthorized protected-account policy changes may undermine directory integrity.
+
+**Evidence:** Protected account inventory, approved administrative policy and change history.
+
+**Detection:** Correlate unexpected directory security-descriptor changes with appropriate audit coverage.
+
+**Hardening and retest:** Restrict protected-account administration; verify expected access without altering production policy.
+
+**Exercise:** Explain why an ordinary OU delegation is not sufficient evidence for a protected account.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../textbook/04-ad-assessment.md)
+
+### Computer account lifecycle
+
+**How it works:** Computer accounts represent domain-joined systems. Device ownership, join policy and lifecycle are separate governance controls.
+
+**Risk:** Unowned or unmanaged computer accounts reduce accountability.
+
+**Evidence:** Approved provisioning process, computer inventory, owners and retirement status.
+
+**Detection:** Compare computer account creation and changes with approved provisioning.
+
+**Hardening and retest:** Restrict provisioning to business requirements and retire obsolete objects.
+
+**Exercise:** Classify fictional computers as managed, retired or unknown.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/AD-OPERATIONS.md)
+
+### Managed service accounts
+
+**How it works:** Group managed service accounts support managed credentials and service identity lifecycle. Authorized host access is a distinct control.
+
+**Risk:** Overbroad access and missing ownership can weaken service identity protection.
+
+**Evidence:** Approved service identity inventory, host authorization and rotation metadata; no password values needed.
+
+**Detection:** Review changes to service identity configuration and authorized host assignments.
+
+**Hardening and retest:** Use supported managed accounts where appropriate and verify authorized scope.
+
+**Exercise:** Review a fictional service inventory and identify missing host authorization evidence.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/manage-group-managed-service-accounts) · [Academy guide](../textbook/10-governance.md)
+
+### Service identity assurance
+
+**How it works:** Service principal names identify Kerberos service instances. Service identity management, credential lifecycle and authorized service scope are separate from ticket issuance.
+
+**Risk:** Unowned service identities or outdated credential policies can weaken the assurance of business services.
+
+**Evidence:** Approved service inventory, owner, supported account type and rotation evidence; avoid retrieving secrets.
+
+**Detection:** Correlate service authentication events with approved service activity and relevant configuration changes.
+
+**Hardening and retest:** Use supported managed identities for suitable services and review obsolete service accounts.
+
+**Exercise:** Review a fictional inventory containing an unowned service account and a managed service account.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/manage-group-managed-service-accounts) · [Academy guide](../textbook/10-governance.md)
+
+### Legacy Group Policy data
+
+**How it works:** Historical policy artifacts may contain data that should not be present in shared policy storage. Legacy configurations require lifecycle review even after security updates.
+
+**Risk:** Sensitive data left in shared configuration can remain accessible after the original feature is retired.
+
+**Evidence:** Approved policy inventory, historical artifact review performed by owner and cleanup records; do not collect secret values.
+
+**Detection:** Review unauthorized policy changes and findings from approved configuration inspection.
+
+**Hardening and retest:** Remove obsolete artifacts through controlled remediation and rotate affected credentials when warranted by incident procedure.
+
+**Exercise:** Given a fictional deprecated policy artifact, identify its owner, cleanup evidence and retest requirement.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
 
 ## PKI
 
@@ -250,7 +426,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Inspect a fictional CA inventory and identify missing ownership or audit evidence.
 
-[Official reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
 
 ### Certificate templates
 
@@ -266,7 +442,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare an ordinary test template to a fictional employee authentication requirement.
 
-[Official reference](https://learn.microsoft.com/en-ie/defender-for-identity/security-assessment) · [Academy guide](../cheatsheets/PKI-REFERENCE.md)
+[Reference](https://learn.microsoft.com/en-ie/defender-for-identity/security-assessment) · [Academy guide](../cheatsheets/PKI-REFERENCE.md)
 
 ### Certificate mapping
 
@@ -282,7 +458,55 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Distinguish a valid certificate, a trusted chain and successful identity mapping in a synthetic example.
 
-[Official reference](https://support.microsoft.com/help/5014754) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
+[Reference](https://support.microsoft.com/help/5014754) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
+
+### CA audit & enrollment channels
+
+**How it works:** CA auditing and enrollment services provide distinct evidence and configuration surfaces. Audit availability depends on configuration and collection.
+
+**Risk:** Unmonitored issuance and unnecessarily exposed enrollment services can reduce assurance.
+
+**Evidence:** CA audit policy, approved enrollment endpoints, issuance records and sensor coverage.
+
+**Detection:** Correlate ordinary certificate requests and issuance with events 4886/4887 when enabled.
+
+**Hardening and retest:** Disable unused enrollment services through approved change and validate normal issuance and log ingestion.
+
+**Exercise:** Match a fictional approved request to an issuance record; record missing logs as unknown.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../cheatsheets/PKI-REFERENCE.md)
+
+### Certificate posture assessment
+
+**How it works:** Certificate posture review distinguishes template policy, CA configuration, endpoint protections, mapping and host security.
+
+**Risk:** A scanner result may be incomplete or version-dependent; issuance alone is not proof of identity access.
+
+**Evidence:** Approved template and CA baselines, OS builds, patch state and assessment coverage.
+
+**Detection:** Compare posture findings with independently collected configuration and current vendor guidance.
+
+**Hardening and retest:** Validate applicability, assign remediation owners and retest ordinary enrollment.
+
+**Exercise:** Classify a fictional certificate assessment as confirmed, not applicable or insufficient evidence.
+
+[Reference](https://learn.microsoft.com/defender-for-identity/security-posture-assessments/certificates) · [Academy guide](../textbook/ADCS-FIELD-GUIDE.md)
+
+### CA key custody & revocation
+
+**How it works:** CA private keys are sensitive trust anchors. Certificate revocation, key protection, backup and service continuity are distinct controls.
+
+**Risk:** Loss of key integrity can affect trust beyond one account; revocation and recovery may require coordinated action.
+
+**Evidence:** Approved key custody controls, backup and recovery procedures, CRL or OCSP publication health, ownership and audit.
+
+**Detection:** Review CA administrative activity and approved key lifecycle events without accessing key material.
+
+**Hardening and retest:** Protect CA key custody, restrict administration and test revocation availability and normal certificate validation.
+
+**Exercise:** Assess a fictional expired CRL record and distinguish service availability from key compromise.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority) · [Academy guide](../cheatsheets/PKI-REFERENCE.md)
 
 ## Protection
 
@@ -300,7 +524,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Draw a fictional admin workflow and identify approved device and role boundaries.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
 
 ### ITDR & telemetry
 
@@ -316,7 +540,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Build a timeline using five fictional records and distinguish fact from inference.
 
-[Official reference](https://attack.mitre.org/detectionstrategies/DET0174/) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
+[Reference](https://attack.mitre.org/detectionstrategies/DET0174/) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
 
 ### Forest recovery
 
@@ -332,7 +556,135 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Create a synthetic recovery acceptance checklist for DNS, replication and normal logon.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
+
+### CVE applicability & patch evidence
+
+**How it works:** A vulnerability identifier describes a published issue, not proof that every server is affected. Microsoft documented Certighost CVE-2026-54121 as an AD CS elevation-of-privilege issue with a July 2026 update.
+
+**Risk:** Incomplete patch inventory and outdated product assumptions can misstate exposure.
+
+**Evidence:** Vendor advisory, affected product/build, installed update, verification date and owner.
+
+**Detection:** Monitor vendor advisories and confirm installed updates through approved inventory.
+
+**Hardening and retest:** Use supported security updates and verify applicability with the service owner.
+
+**Exercise:** Compare a fictional patch inventory to the vendor advisory; mark missing version data unknown.
+
+[Reference](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/detecting-cve-2026-54121-certighost-with-microsoft-defender/4542861) · [Academy guide](../assessment/ENTERPRISE-PRACTICUM.md)
+
+### Audit coverage validation
+
+**How it works:** Audit settings, event forwarding, sensors, retention and time synchronization are separate dependencies. Automatic auditing has sensor-version and server-role constraints.
+
+**Risk:** Missing telemetry can hide activity; absence of events is not absence of an incident.
+
+**Evidence:** Audit configuration, source inventory, sensor version, ingestion and retention evidence.
+
+**Detection:** Generate ordinary authorized test events and confirm they appear in the approved monitoring platform.
+
+**Hardening and retest:** Define required log coverage and test it periodically.
+
+**Exercise:** Given a fictional CA test event absent from the SIEM, list collection stages to validate.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
+
+### Recovery acceptance criteria
+
+**How it works:** Recovery requires a supported plan, known-good backups, independent restore evidence and service validation.
+
+**Risk:** A successful backup job alone does not establish that identity can be safely restored.
+
+**Evidence:** Recovery owners, protected backups, dated restore test and acceptance criteria.
+
+**Detection:** Track changes to backup administration and test results.
+
+**Hardening and retest:** Rehearse supported recovery in isolation; validate DNS, replication and normal logon.
+
+**Exercise:** Write a synthetic acceptance record with separate backup and restoration results.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-devise-a-plan) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
+
+### Local administrator rotation
+
+**How it works:** Windows LAPS can manage local administrator password rotation and backup according to supported policies. Evidence of rotation is separate from password retrieval.
+
+**Risk:** Unmanaged local accounts and unjustified reader permissions reduce endpoint assurance.
+
+**Evidence:** Applicable policy, authorized readers, rotation metadata and device coverage.
+
+**Detection:** Review LAPS operational events and changes to policy or read authorization.
+
+**Hardening and retest:** Validate rotation and scope without collecting password values.
+
+**Exercise:** Classify fictional endpoint rotation records and mark missing evidence unknown.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
+
+### Endpoint credential protection
+
+**How it works:** Windows credentials and authentication material have distinct storage and runtime protections. Credential Guard and LSA protection are defense-in-depth features, not substitutes for protected administration.
+
+**Risk:** Loss of endpoint integrity can affect credential confidentiality; a protection setting alone does not establish that every credential is safe.
+
+**Evidence:** Supported OS and hardware, effective security configuration, endpoint coverage and approved exceptions.
+
+**Detection:** Correlate endpoint credential-access alerts with identity and device context; do not collect credential material for the exercise.
+
+**Hardening and retest:** Enable supported credential protections, restrict unnecessary local administrators and validate application compatibility.
+
+**Exercise:** Compare fictional endpoint protection records and classify unsupported hardware separately from a missing control.
+
+[Reference](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/) · [Academy guide](../cheatsheets/EXPOSURE-WORKFLOW.md)
+
+### Directory database & backup confidentiality
+
+**How it works:** Directory database and system-state backup material are highly sensitive identity assets. Access to backups requires independent governance.
+
+**Risk:** Unauthorized access to sensitive backups can affect forest-wide confidentiality and recovery trust.
+
+**Evidence:** Backup access policy, encryption, storage location, approved administrators and access audit; no database contents needed.
+
+**Detection:** Review unusual backup access, changes to backup permissions and DC integrity alerts.
+
+**Hardening and retest:** Protect backups with independent administration, access restrictions and supported recovery processes.
+
+**Exercise:** Classify a fictional backup access review without opening any sensitive database.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-devise-a-plan) · [Academy guide](../labs/PRACTICAL-WORKBOOK.md)
+
+### Identity change integrity
+
+**How it works:** Changes to authentication methods, directory objects and trust configuration are sensitive administrative operations. Change auditing needs baseline context.
+
+**Risk:** Unauthorized durable identity changes may persist after a password reset.
+
+**Evidence:** Approved change tickets, actor and target records, before/after configuration and affected scope.
+
+**Detection:** Correlate directory change events and cloud audit logs with authorized administration; log availability varies.
+
+**Hardening and retest:** Restrict sensitive changes, review privileged access and validate incident containment across affected identity types.
+
+**Exercise:** Compare fictional approved and unexplained identity changes and propose a response decision.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
+
+### Incident containment & confidence
+
+**How it works:** Incident response separates confirmed facts, hypotheses, containment actions and recovery acceptance. Identity incidents can involve human, device and application identities.
+
+**Risk:** Narrow containment may leave related access active; premature closure may overlook unresolved evidence.
+
+**Evidence:** Incident scope, account and application owners, timeline, authorized containment actions and verified outcomes.
+
+**Detection:** Correlate sign-in, audit, endpoint and resource records; record gaps explicitly.
+
+**Hardening and retest:** Coordinate containment across responsible teams and independently verify restored assurance.
+
+**Exercise:** Create a fictional incident status table with confirmed, suspected and unknown observations.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment) · [Academy guide](../cheatsheets/DETECTION-EVIDENCE.md)
 
 ## Hybrid
 
@@ -350,7 +702,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Map a fictional on-premises OU to a test tenant scope without provisioning or changing a real tenant.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/HYBRID-RECOVERY.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../cheatsheets/HYBRID-RECOVERY.md)
 
 ### AD FS & federation
 
@@ -366,7 +718,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Explain why restoring an application does not establish restored federation trust.
 
-[Official reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/08-hybrid.md)
+[Reference](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model) · [Academy guide](../textbook/08-hybrid.md)
 
 ### Entra access policy
 
@@ -382,7 +734,7 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Classify a synthetic report-only policy against an enforcement requirement.
 
-[Official reference](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+[Reference](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
 
 ### App & workload identities
 
@@ -398,8 +750,168 @@ Original learning graph: 24 concept nodes and 32 undirected, labeled architectur
 
 **Exercise:** Compare a fictional application permission record to a stated business purpose.
 
-[Official reference](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
+[Reference](https://learn.microsoft.com/en-us/entra/architecture/secure-best-practices) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
 
-## Research references
-- [Serioton AD-Tools](https://github.com/seriotonctf/AD-Tools)
-- [Find My Attack Path (not retrievable)](https://findmyattackpath.vercel.app/#doc=readme-start-here)
+### Phishing-resistant authentication
+
+**How it works:** Authentication strength is not equivalent to registration count. Policy targeting, exclusions and actual sign-in outcomes matter.
+
+**Risk:** Weak or incomplete authentication policy can reduce confidence in user identity.
+
+**Evidence:** Policy state, authentication strength, scope, exclusions and ordinary sign-in evidence.
+
+**Detection:** Review sign-in authentication details and applicable policy outcomes.
+
+**Hardening and retest:** Use supported phishing-resistant methods and staged policy deployment with recovery safeguards.
+
+**Exercise:** Compare an enrolled user with a fictional policy evaluation and distinguish registration from enforcement.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+
+### Authentication flow governance
+
+**How it works:** Device authorization supports input-constrained devices; organizations should review its legitimate use separately from other authentication flows.
+
+**Risk:** Unnecessary or ungoverned authentication flows can weaken assurance.
+
+**Evidence:** Approved use cases, policy state and applicable sign-in records.
+
+**Detection:** Review authentication protocol and sign-in context; confirm telemetry availability.
+
+**Hardening and retest:** Restrict unnecessary flows through approved Conditional Access changes and compatibility tests.
+
+**Exercise:** Review a fictional device-code policy in report-only mode against its business requirement.
+
+[Reference](https://learn.microsoft.com/en-in/entra/identity/conditional-access/policy-block-authentication-flows) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+
+### Identity risk & response
+
+**How it works:** Sign-in risk and user risk are different assessments. Policy behavior depends on licensing, targeting and configuration.
+
+**Risk:** Unreviewed risk signals or overbroad exclusions can undermine response.
+
+**Evidence:** Risk policy configuration, coverage, review records and response ownership.
+
+**Detection:** Correlate identity risk with sign-in, endpoint and authorized activity; avoid assuming every alert is compromise.
+
+**Hardening and retest:** Establish risk response procedures and preserve emergency access.
+
+**Exercise:** Classify a synthetic risk alert as requiring investigation, not automatically compromised.
+
+[Reference](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+
+### Workload Conditional Access
+
+**How it works:** Workload identity controls differ from user policies; supported service principals require direct targeting for applicable policies.
+
+**Risk:** Assuming user MFA covers non-human identities can create governance gaps.
+
+**Evidence:** Workload inventory, applicable license, direct policy assignments and sign-in evidence.
+
+**Detection:** Review workload sign-in outcomes and policy evaluation where supported.
+
+**Hardening and retest:** Apply supported workload-specific controls and verify application continuity.
+
+**Exercise:** Compare fictional user and workload policies and identify coverage differences.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
+
+### Session & token lifecycle
+
+**How it works:** Token validity, session revocation and resource-side enforcement are separate. Continuous access evaluation has specific resource and client support.
+
+**Risk:** Assuming every resource immediately enforces every revocation can misstate residual risk.
+
+**Evidence:** Session policy, supported resources, revocation procedures and normal sign-in evidence.
+
+**Detection:** Review identity and resource activity after authorized session containment.
+
+**Hardening and retest:** Use supported controls and validate actual behavior in an approved test tenant.
+
+**Exercise:** Explain why a fictional account reset does not establish every application session has ended.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation-workload) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
+
+### PIM & privileged role lifecycle
+
+**How it works:** Microsoft Entra Privileged Identity Management supports eligible and active assignments, activation controls and review. Directory roles and Azure resource roles differ.
+
+**Risk:** Permanent or unexplained privileged assignments can undermine least privilege.
+
+**Evidence:** Eligible and active assignments, scope, expiration, approved activation settings and applicable license.
+
+**Detection:** Review role assignment and activation audit, with time and business context.
+
+**Hardening and retest:** Use appropriately scoped time-bound access, protect admin identities and review emergency access separately.
+
+**Exercise:** Classify fictional eligible and active assignments; identify the one with missing business justification.
+
+[Reference](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure) · [Academy guide](../textbook/10-governance.md)
+
+### Application consent governance
+
+**How it works:** Consent establishes application authorization; delegated and application permissions differ. App ownership and resource authorization remain distinct.
+
+**Risk:** Unjustified application grants can persist independently of a human password reset.
+
+**Evidence:** Application ownership, consent inventory, business requirement and permission review records.
+
+**Detection:** Review app permission and consent changes with workload sign-ins and resource audit.
+
+**Hardening and retest:** Restrict unnecessary grants and require accountable owners; retest approved application operations.
+
+**Exercise:** Compare a fictional application's approved purpose with its recorded grants and document discrepancies.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview) · [Academy guide](../cheatsheets/WORKLOAD-IDENTITY.md)
+
+### Guest & cross-tenant governance
+
+**How it works:** External collaboration introduces identities from other organizations. Cross-tenant settings, resource authorization and lifecycle controls serve distinct purposes.
+
+**Risk:** Unreviewed guest access and unclear partner trust can expose resources beyond the intended business scope.
+
+**Evidence:** Approved partner inventory, guest owners, access reviews and cross-tenant settings.
+
+**Detection:** Review guest invitations, external access and changes to partner policy.
+
+**Hardening and retest:** Use scoped collaboration, periodic access reviews and documented partner governance.
+
+**Exercise:** Review a fictional guest roster containing an expired project and an active partner.
+
+[Reference](https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+
+### Device identity & compliance
+
+**How it works:** Device registration, join state and compliance are distinct concepts. Conditional Access can use device context where supported.
+
+**Risk:** Treating a registered device as automatically compliant can misstate assurance.
+
+**Evidence:** Device inventory, join state, ownership, compliance policy and actual sign-in outcomes.
+
+**Detection:** Correlate device changes with identity and endpoint activity.
+
+**Hardening and retest:** Use supported device governance and verify policy evaluation rather than relying on registration alone.
+
+**Exercise:** Classify a fictional registered device with unknown compliance as insufficient evidence.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/devices/overview) · [Academy guide](../cheatsheets/ENTRA-POLICY.md)
+
+### Emergency access governance
+
+**How it works:** Cloud-only emergency access accounts are intended to preserve tenant recovery access during normal authentication outages. They require separate monitoring and testing.
+
+**Risk:** Unmonitored emergency access or shared dependencies can undermine recovery assurance.
+
+**Evidence:** Approved emergency identities, protected authentication, monitoring, owner and dated authorized access test.
+
+**Detection:** Investigate every emergency account sign-in against its documented purpose and response plan.
+
+**Hardening and retest:** Maintain independent emergency access and periodically validate it through controlled procedures.
+
+**Exercise:** Review a fictional recovery design that depends entirely on an unavailable federation service.
+
+[Reference](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) · [Academy guide](../cheatsheets/HYBRID-RECOVERY.md)
+
+## Source attribution and scope
+
+The supplied JSON was inspected for its taxonomy, graph structure and missing control topics. Its offensive procedures, commands and tool execution chains were not copied. Original educational material is based on existing academy content and Microsoft guidance. See [source review](GRAPH-SOURCE-REVIEW.md) for structural findings and limitations.
