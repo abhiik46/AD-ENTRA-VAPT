@@ -69,7 +69,7 @@ const url = name=>pathToFileURL(path.resolve('docs',name)).href;
  assert.equal(await page.locator('#refResults details').count(),36);
  await page.goto(url('ad-graph.html')+'#template');
  await page.locator('#pkiDesk a').click();
- await page.waitForURL('**/library.html?ref=ESC#reference-desk');
+ await page.waitForURL('**/library.html?kind=AD%20CS#reference-desk');
  assert.equal(await page.locator('#refResults details').count(),17);
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},...(engine==='firefox'?{}:{isMobile:true,hasTouch:true}),reducedMotion:'reduce'});
