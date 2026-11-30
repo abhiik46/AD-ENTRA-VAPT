@@ -3,7 +3,7 @@ A blocked request is unknown, not a broken link. Never send repository credentia
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlsplit, urldefrag
+from urllib.parse import urlsplit, urldefrag, unquote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 import collections
@@ -31,6 +31,14 @@ for p in Path('.').rglob('*'):
 
 def check(url):
     import ipaddress
+    prefix = 'https://github.com/abhiik46/AD-ENTRA-VAPT/blob/main/'
+    if url.startswith(prefix):
+        relative = unquote(urlsplit(url).path.split('/blob/main/',1)[1])
+        if not relative:
+            return {'url':url,'status':'generated-prefix','sources':sorted(sources[url])}
+        candidate = Path(relative)
+        ok = candidate.is_file() and Path.cwd().resolve() in candidate.resolve().parents
+        return {'url':url,'status':'local-target-verified' if ok else 'review','detail':'Verified in checked-out commit, not HTTP hosting','sources':sorted(sources[url])}
     try:
         host = urlsplit(url).hostname
         if not all(ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(host, None)):
@@ -60,4 +68,7 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 counts = dict(collections.Counter(r['status'] for r in rows))
 Path('external-link-report.json').write_text(json.dumps({'counts':counts,'links':rows},indent=2),encoding='utf-8')
 print('Unique URLs:',len(rows), 'Results:',counts)
+for row in rows:
+    if row['status'] in {'review','unknown'}:
+        print(row['status'], row['url'], row.get('http',row.get('detail','')))
 print('Report includes source files; reachable is HTTP status only, not claim-level validation.')

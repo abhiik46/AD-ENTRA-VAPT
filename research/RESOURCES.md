@@ -1,6 +1,6 @@
 # Research library
 ## Official and upstream
-- [Microsoft AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/)
+- [Microsoft AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services)
 - [Microsoft Entra](https://learn.microsoft.com/en-us/entra/)
 - [Microsoft Graph](https://learn.microsoft.com/en-us/graph/)
 - [MITRE ATT&CK](https://attack.mitre.org/)
