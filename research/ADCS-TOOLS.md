@@ -1,6 +1,6 @@
-# AD CS tooling and research catalog
+# Identity assessment tool catalog
 
-Research date: 2026-11-30. This is a curated set of 28 distinct GitHub projects, not an exhaustive inventory of every repository or fork. Public repository pages or indexed descriptions were reviewed. No code was downloaded, executed, or independently security-reviewed; exact release coverage, licensing and maintenance should be rechecked before adoption. Tool names and roles are descriptive, not endorsements. Keep all testing within authorized environments.
+Research date: 2026-11-30. This is a curated set of 28 existing projects and eight additional identity assessment resources, not an exhaustive inventory of every repository or fork. Public repository pages or indexed descriptions were reviewed. No code was downloaded, executed, or independently security-reviewed; exact release coverage, licensing and maintenance should be rechecked before adoption. Tool names and roles are descriptive, not endorsements. Keep all testing within authorized environments.
 
 ## Tool directory
 
@@ -58,3 +58,85 @@ For each observation record tool/version, date, authorized scope, asset identifi
 3. Read-only posture assessment and comparison of outputs.
 4. Strong certificate mapping and patch applicability.
 5. Issuance records, detection, reporting and controlled remediation.
+
+## Entra and enterprise assessment additions
+
+### Maester
+
+Microsoft 365 and Entra security configuration tests. Pin a supported release; test coverage and tenant permissions vary.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://github.com/maester365/maester)
+
+### ScubaGear
+
+Compares Microsoft 365 configuration with CISA SCuBA baseline policies. Review tenant scope, license requirements and exceptions.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://github.com/cisagov/ScubaGear)
+
+### Microsoft Graph PowerShell
+
+API wrapper for approved identity administration and evidence collection. Not a scanner; API permissions and resource scope govern what can be retrieved or changed.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://github.com/microsoftgraph/msgraph-sdk-powershell)
+
+### Microsoft365DSC
+
+Configuration extraction, reporting and desired-state management for Microsoft 365. Applying configurations changes the environment; review separately from assessment.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://github.com/Microsoft365DSC/Microsoft365DSC)
+
+### AzureADAssessment
+
+Microsoft-published assessment reference and tooling. Check project maintenance, supported modules and applicable tenant permissions before use.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://github.com/AzureAD/AzureADAssessment)
+
+### Windows Security Compliance Toolkit
+
+Microsoft baseline comparison and policy tooling. Baseline suitability depends on supported Windows version and business requirements.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10)
+
+### Microsoft Defender for Identity
+
+Product posture assessments and sensor telemetry for supported identity services; licensing and coverage determine what is visible.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment)
+
+### Microsoft Entra access reviews
+
+Reviews approved access lifecycle and reviewer decisions; applicability depends on license and resource scope.
+
+**Evidence:** Record version or service configuration, assessed scope, date, permissions and evidence quality.
+
+**Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
+
+[Upstream reference](https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview)

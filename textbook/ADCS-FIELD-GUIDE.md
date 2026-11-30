@@ -12,26 +12,179 @@ Terminology: CA = certification authority; CSR = certificate signing request; EK
 5. Correlate findings with current Microsoft guidance and tool version. Do not treat a scanner flag as demonstrated compromise.
 6. Obtain owner approval before changes; retest configuration and normal certificate enrollment.
 
-## ESC review matrix
-| Category | Security concern | Evidence and remediation |
-|---|---|---|
-| ESC1 | Requester-controlled identity attributes in authentication templates | Review subject policy, allowed enrollment and approval; constrain identity naming and access |
-| ESC2 | Overly broad certificate purposes | Review EKUs; limit to required purposes |
-| ESC3 | Enrollment agent privilege | Inventory authorized agents and restrictions; restrict delegated enrollment |
-| ESC4 | Excessive template control | Review ownership and ACLs; restrict template administration |
-| ESC5 | Excessive control of PKI infrastructure objects | Review AD PKI object and host permissions; protect infrastructure |
-| ESC6 | CA-wide alternative-name policy | Review CA policy flags and business justification; remove unsafe overrides |
-| ESC7 | Excessive CA administration rights | Review CA security roles; restrict management to authorized PKI administrators |
-| ESC8 | Web enrollment authentication protection | Review web enrollment need, HTTPS and Extended Protection; remove unused endpoints |
-| ESC9 | Missing certificate security extension | Review template issuance settings and mapping enforcement |
-| ESC10 | Weak certificate mapping | Review KDC and Schannel mapping policy against current Microsoft guidance |
-| ESC11 | Inadequate RPC enrollment protection | Verify encrypted request requirements |
-| ESC12 | CA host and hardware-backed key protection | Review host privilege, HSM policy and vendor updates |
-| ESC13 | Issuance policy linked to group membership | Review issuance policy links and group privileges |
-| ESC14 | Weak explicit certificate mappings | Review explicit mappings, write permissions and strong mapping requirements |
-| ESC15 | Certificate application policy handling flaw | Verify applicable security updates and legacy template exposure |
-| ESC16 | CA-wide omission of security extension | Review CA extension policy and mapping requirements |
-| ESC17 | Additional category in updated upstream catalog | Consult current upstream documentation before assigning a finding; this guide has not independently validated its definition |
+## ESC1–ESC17: certificate security classification
+
+The ESC taxonomy is research terminology, not a universal vulnerability scoring standard. It distinguishes configuration and software exposure. Review current scope and version; the 2026 catalog includes ESC17. [Research taxonomy](https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources) · [Microsoft posture guidance](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates) · [Interactive encyclopedia](../docs/library.html#reference-desk).
+
+### ESC1 — Client certificate identity assurance
+
+Identity naming and certificate purpose are separate controls. An inappropriate template policy can undermine confidence in the identity represented by a client certificate.
+
+**Evidence:** Compare the approved identity-naming policy and template purpose with current configuration, owner and issuance records. Review normal authentication evidence separately.
+
+**Protection and retest:** Limit identity naming and issuance scope to the approved business purpose. Retest ordinary enrollment and authentication without changing mapping enforcement.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates) · [Related incident CS-027](../case-studies/REAL-WORLD-INDEX.md)
+
+### ESC2 — Broad certificate purpose
+
+Certificates intended for several purposes may be trusted by more services than the owner anticipated. A broad purpose is not automatically a demonstrated authentication incident.
+
+**Evidence:** Review the documented certificate purpose, relying-service requirements and published template inventory with the PKI owner.
+
+**Protection and retest:** Narrow purposes to business requirements; confirm intended services still validate the certificate.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+
+### ESC3 — Enrollment agent governance
+
+Enrollment agents can serve legitimate delegated certificate enrollment. Agent authorization and the enrollment population require independent oversight.
+
+**Evidence:** Review approved agents, delegated enrollment requirements, accountability and ordinary request records.
+
+**Protection and retest:** Restrict agents to approved purposes and populations; retest permitted enrollment.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority)
+
+### ESC4 — Template administration
+
+A certificate template is a directory configuration object with an owner and security descriptor. Unapproved changes to its policy can affect later issuance.
+
+**Evidence:** Compare ownership, approved delegation and change records to the intended administration model.
+
+**Protection and retest:** Remove unjustified administrative access through change control; confirm effective policy and ordinary enrollment.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+
+### ESC5 — PKI infrastructure permissions
+
+PKI relies on several directory and host objects, not just certificate templates. Infrastructure integrity is foundational to relying-service trust.
+
+**Evidence:** Review asset ownership, approved access and dated security configuration for the PKI infrastructure within scope.
+
+**Protection and retest:** Protect administration and monitor configuration changes; validate normal service and recovery dependencies.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority)
+
+### ESC6 — CA-wide identity naming policy
+
+A CA can impose policies that apply across templates. A template review alone may therefore be incomplete.
+
+**Evidence:** Review CA-wide policy with the PKI owner and compare intended naming rules with approved issuance evidence.
+
+**Protection and retest:** Remove unjustified policy overrides through approved changes and test representative ordinary requests.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+
+### ESC7 — CA administrative delegation
+
+CA administrators and certificate managers have distinct duties; poorly governed assignments can undermine issuance decisions.
+
+**Evidence:** Review role assignment, owner justification, separation of duties and administrative audit.
+
+**Protection and retest:** Limit CA management rights to accountable roles and validate ordinary administrative and enrollment operations.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority)
+
+### ESC8 — Web enrollment authentication
+
+Certificate enrollment over IIS requires its own authentication and channel protections. Weaknesses in endpoint assurance can undermine the identity represented by enrollment.
+
+**Evidence:** Inventory approved enrollment services, review endpoint security posture and correlate CA issuance records with ordinary enrollment activity.
+
+**Protection and retest:** Retire unused endpoints; apply Microsoft-supported HTTPS and Extended Protection guidance as applicable; verify legitimate client compatibility.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates) · [Related incident CS-028](../case-studies/REAL-WORLD-INDEX.md)
+
+### ESC9 — Template security extension
+
+The certificate security extension supports identity binding. Template-level policy and current relying-party enforcement must be considered independently.
+
+**Evidence:** Compare approved template policy, certificate metadata from ordinary enrollment and applicable DC updates with mapping guidance.
+
+**Protection and retest:** Use supported certificate issuance and mapping policy; validate normal certificate-based sign-in.
+
+[Reference](https://support.microsoft.com/help/5014754)
+
+### ESC10 — Schannel and certificate mapping
+
+Certificate-to-account mapping behavior differs across authentication services. Historical mapping settings may not represent current supported behavior.
+
+**Evidence:** Record the relying service, build, installed updates and applicable mapping policy. Review normal authentication results.
+
+**Protection and retest:** Follow current vendor guidance and test legitimate authentication after approved changes.
+
+[Reference](https://support.microsoft.com/help/5014754)
+
+### ESC11 — RPC enrollment channel protection
+
+RPC enrollment has transport protections distinct from IIS enrollment. An assessment of web endpoints cannot establish RPC security.
+
+**Evidence:** Review approved RPC enrollment policy, supported channel protection and normal request evidence.
+
+**Protection and retest:** Require supported protection appropriate to the service; validate ordinary enrollment compatibility.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+
+### ESC12 — Specific YubiHSM2 key protection concern
+
+The upstream taxonomy describes a specific hardware-security-module context; it is not a generic designation for all CA servers or all HSMs.
+
+**Evidence:** Inventory the actual HSM model and supported integration, vendor advisories, key custody procedures and approved administrative scope.
+
+**Protection and retest:** Apply applicable vendor guidance and verify protected key operations and supported recovery with the PKI owner.
+
+[Reference](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority)
+
+### ESC13 — Issuance policy and directory authorization
+
+Certificate issuance policy can influence authorization context when integrated with directory group policy. The business purpose of such linkage must be understood.
+
+**Evidence:** Review documented issuance policy associations and approved authorization requirements with the directory and PKI owners.
+
+**Protection and retest:** Remove unjustified associations through controlled changes; validate normal resource authorization.
+
+[Reference](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
+
+### ESC14 — Explicit certificate mapping
+
+Explicit account mappings have different assurance properties depending on how identity is bound. Historical configuration should be assessed against current strong-mapping guidance.
+
+**Evidence:** Review approved mappings and their ownership, current update level and normal authentication evidence.
+
+**Protection and retest:** Use supported strong mapping and govern who administers identity associations; retest ordinary sign-in.
+
+[Reference](https://support.microsoft.com/help/5014754)
+
+### ESC15 — Application policy validation — CVE-2024-49019
+
+A disclosed AD CS software flaw concerns certificate application policy handling. Its applicability differs from ordinary template governance findings.
+
+**Evidence:** Compare CA builds and installed updates against the vendor advisory; review relevant template inventory and ordinary issuance.
+
+**Protection and retest:** Apply the applicable Microsoft security updates, review template policy and validate normal certificate issuance.
+
+[Reference](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-49019)
+
+### ESC16 — CA-wide security extension omission
+
+Certificate identity-binding information can be affected by CA-level policy. This is a distinct scope from template-level omission.
+
+**Evidence:** Review approved CA extension policy, applicable CA/DC updates and public test certificate metadata.
+
+**Protection and retest:** Restore supported identity-binding behavior with PKI owners and verify normal authentication under current enforcement.
+
+[Reference](https://support.microsoft.com/help/5014754)
+
+### ESC17 — Server certificate identity assurance
+
+The 2026 upstream taxonomy adds a server-authentication category. It concerns assurance that certificates represent authorized service identities, unlike client-account authentication. Actual downstream impact depends on service trust and context.
+
+**Evidence:** Review approved server certificate purpose, service ownership, identity-naming governance and historical issuance for legitimate services. Do not infer service compromise from a template label.
+
+**Protection and retest:** Require accountable service enrollment, approved name authorization and appropriate issuance controls; validate normal server certificate and hostname checks.
+
+[Reference](https://research.qu35t.pw/en/blog/esc17-introduction-threat-model/)
 
 ## Practical exercise: template baseline
 Use a dedicated lab CA, not a public or production CA. Open certtmpl.msc with authorized read access. Select a standard test template. Record General, Request Handling, Subject Name, Extensions, Issuance Requirements and Security tabs. Compare the settings to a fictional business requirement for standard employee client authentication. Record excessive privileges or purposes as potential findings. Have the lab administrator review any proposed change. Verify that an ordinary authorized user can still enroll normally after remediation. No impersonation or privileged certificates are needed.
@@ -59,7 +212,7 @@ Retest: Confirm revised ACL and successful normal enrollment. Severity depends o
 - [Microsoft AD CS documentation](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/)
 - [Microsoft KB5014754](https://support.microsoft.com/help/5014754) — certificate authentication changes; review current update applicability.
 
-This is original assessment-oriented material, not a reproduction of the reference's exploitation commands. Lab execution and ESC17 definition remain unverified.
+This is original assessment-oriented material, not a reproduction of the reference's exploitation commands. The ESC17 category has been cross-checked against the 2026 research taxonomy. Live AD CS assessment and lab execution remain unverified.
 
 ## Tool research and enterprise validation
 

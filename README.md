@@ -15,7 +15,8 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 | [Lab workbook](labs/PRACTICAL-WORKBOOK.md) | Eight practical or tabletop exercises with expected evidence and completion criteria. |
 | [Incident atlas](case-studies/REAL-WORLD-INDEX.md) | 54 public incident and campaign studies, with reported facts separated from analysis. |
 | [Assessment practicum](assessment/ENTERPRISE-PRACTICUM.md) | Evidence classification, reporting and retesting. |
-| [AD CS field guide](textbook/ADCS-FIELD-GUIDE.md) | Certificate infrastructure assessment and research. |
+| [Reference desk](docs/library.html#reference-desk) | ESC1–ESC17, 36 tool and assessment resources, and nine CVE references. |
+| [AD CS field guide](textbook/ADCS-FIELD-GUIDE.md) | Certificate infrastructure, taxonomy and assessment. |
 | [Interview preparation](study/INTERVIEWS.md) | Technical questions and certification reading. |
 
 ## Run locally
@@ -26,7 +27,7 @@ For hosted access, enable GitHub Pages from the `main` branch and `/docs` folder
 
 ## Research and quality
 
-[Research library](research/RESOURCES.md) · [AD CS tool catalog](research/ADCS-TOOLS.md) · [Reference evaluation](research/REFERENCE-REVIEW.md) · [Graph technical reference](docs/AD-GRAPH.md) · [Quality checks](QUALITY.md)
+[Research library](research/RESOURCES.md) · [Identity tool catalog](research/ADCS-TOOLS.md) · [CVE reference](research/IDENTITY-CVES.md) · [Reference evaluation](research/REFERENCE-REVIEW.md) · [Graph technical reference](docs/AD-GRAPH.md) · [Quality checks](QUALITY.md)
 
 Graph relationships describe conceptual dependencies and controls, not confirmed exploitability. Source-linked material and synthetic exercises are intended for authorized learning and assessment. Keep credentials, tokens and client evidence out of public repositories. Labs are authored exercises, not independently executed results. The source review and older diagrams remain available under `docs/` for reference.
 
