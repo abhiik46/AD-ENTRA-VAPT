@@ -16,6 +16,8 @@ jobs:
         run: node scripts/check_graph.cjs
       - name: Execute offline PKI validation lab
         run: python3 scripts/check_pki_lab.py
+      - name: Execute offline identity evidence exercises
+        run: python3 scripts/check_identity_evidence.py
   browser:
     runs-on: ubuntu-24.04
     strategy:

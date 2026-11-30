@@ -1,6 +1,6 @@
 # Identity assessment tool catalog
 
-Research date: 2026-11-30. This is a curated set of 28 existing projects and eight additional identity assessment resources, not an exhaustive inventory of every repository or fork. Public repository pages or indexed descriptions were reviewed. No code was downloaded, executed, or independently security-reviewed; exact release coverage, licensing and maintenance should be rechecked before adoption. Tool names and roles are descriptive, not endorsements. Keep all testing within authorized environments.
+Research date: 2026-11-30. This is a curated set of 28 existing projects and 21 additional identity assessment resources, not an exhaustive inventory of every repository or fork. Public repository pages or indexed descriptions were reviewed. No code was downloaded, executed, or independently security-reviewed; exact release coverage, licensing and maintenance should be rechecked before adoption. Tool names and roles are descriptive, not endorsements. Keep all testing within authorized environments.
 
 ## Tool directory
 
@@ -140,3 +140,109 @@ Reviews approved access lifecycle and reviewer decisions; applicability depends 
 **Limitations:** Check support and licensing, use approved access and cross-check against source configuration. Not independently executed.
 
 [Upstream reference](https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview)
+
+## Windows and identity diagnostics
+
+### Active Directory PowerShell
+
+Approved domain and forest inventory; use RSAT and documented read access.
+
+**Evidence and limitation:** Domain identity, role and scope records. A successful domain query does not establish forest-wide coverage.
+
+[Official documentation](https://learn.microsoft.com/powershell/module/activedirectory/get-addomain) · [Concept](../docs/ad-graph.html#forest)
+
+### DCDiag
+
+Tests DC service health and selected dependencies. Some tests and flags have different behavior; use only approved diagnostic checks.
+
+**Evidence and limitation:** Health-test result, target DC and collection time. A passing health test does not establish security integrity.
+
+[Official documentation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag) · [Concept](../docs/ad-graph.html#dc)
+
+### Repadmin
+
+Inspect AD replication status and diagnose consistency problems with authorized read-only reporting.
+
+**Evidence and limitation:** Source, destination, replication status and failure context. Health does not prove authorized access.
+
+[Official documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures) · [Concept](../docs/ad-graph.html#replication)
+
+### Get-GPOReport
+
+Produces configured GPO reports for authorized policy review.
+
+**Evidence and limitation:** Policy settings, scope and GPO identifiers; separately validate effective client policy.
+
+[Official documentation](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/get-gporeport?view=windowsserver2025-ps) · [Concept](../docs/ad-graph.html#gpo)
+
+### gpresult
+
+Displays resultant applied Group Policy for a user or computer.
+
+**Evidence and limitation:** Applied policy, client context and collection time; not a substitute for reviewing all directory policy configuration.
+
+[Official documentation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult) · [Concept](../docs/ad-graph.html#gpo)
+
+### certutil
+
+Inspect approved public certificate metadata and revocation information locally. Some other options modify configuration or stores.
+
+**Evidence and limitation:** Issuer, validity and certificate purpose; metadata does not establish AD account mapping.
+
+[Official documentation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil) · [Concept](../docs/ad-graph.html#mapping)
+
+### Get-LapsDiagnostics
+
+Collects Windows LAPS diagnostic logs and traces for approved troubleshooting.
+
+**Evidence and limitation:** Diagnostic collection status and operational errors. Do not collect password values for posture checks.
+
+[Official documentation](https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsdiagnostics?view=windowsserver2025-ps) · [Concept](../docs/ad-graph.html#laps)
+
+### Sysmon
+
+Records configured endpoint activity for investigation. Deployment and configuration are controlled changes.
+
+**Evidence and limitation:** Event coverage and source context; an event is not a standalone proof of malicious intent.
+
+[Official documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Concept](../docs/ad-graph.html#telemetry)
+
+### Windows Event Collector
+
+Central collection of selected Windows events using configured subscriptions.
+
+**Evidence and limitation:** Source coverage, subscriptions and ingestion evidence. Verify benign events end to end.
+
+[Official documentation](https://learn.microsoft.com/windows/win32/wec/windows-event-collector) · [Concept](../docs/ad-graph.html#coverage)
+
+### Get-WinEvent
+
+Reads Windows event and supported archived event records with scoped filtering.
+
+**Evidence and limitation:** Provider, event ID, timestamp, record and audit coverage. Access to logs is not evidence that all relevant events exist.
+
+[Official documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5) · [Concept](../docs/ad-graph.html#telemetry)
+
+### Entra sign-in logs
+
+Review authorized sign-in activity, policy outcomes and identity context.
+
+**Evidence and limitation:** Sign-in type, result, resource and applicable policy. Licensing, retention and permissions affect availability.
+
+[Official documentation](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins) · [Concept](../docs/ad-graph.html#entra)
+
+### Entra audit logs
+
+Review recorded administrative changes and activity context in the tenant.
+
+**Evidence and limitation:** Actor, operation, target, result, time and business approval. An audit entry does not establish downstream access.
+
+[Official documentation](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/concept-audit-logs) · [Concept](../docs/ad-graph.html#identity-change)
+
+### Azure Resource Graph
+
+Inventory Azure resources across authorized scope and compare with accountable owner records.
+
+**Evidence and limitation:** Resource type, scope and collection date; Azure resource visibility is distinct from tenant identity authorization.
+
+[Official documentation](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) · [Concept](../docs/ad-graph.html#inventory)

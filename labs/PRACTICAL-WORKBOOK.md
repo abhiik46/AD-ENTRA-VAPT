@@ -1,6 +1,6 @@
 # Practical identity security lab workbook
 
-Eight Windows/Entra hands-on or tabletop exercises plus an independently executed offline PKI exercise with prerequisites, reproducible steps, expected observations, troubleshooting and grading criteria. All exercises are authored; execution on Windows and Entra has not been independently verified. Use only isolated, explicitly authorized environments. Time estimates are planning estimates.
+Eight Windows/Entra hands-on or tabletop exercises plus three independently executed offline exercises with prerequisites, reproducible steps, expected observations, troubleshooting and grading criteria. All exercises are authored; execution on Windows and Entra has not been independently verified. Use only isolated, explicitly authorized environments. Time estimates are planning estimates.
 
 ## LAB-01 — Build and validate a small AD forest
 
@@ -282,3 +282,19 @@ Explain why DC integrity and tenant recovery require coordinated yet independent
 **Interpretation:** A signed certificate is insufficient on its own: chain validation, identity and intended usage are separate. The exercise uses OpenSSL, not AD CS or Windows KDC mapping. It does not validate an ESC finding or establish Windows/Entra behavior. The temporary keys are automatically removed. Re-run after upgrading OpenSSL; do not use real keys.
 
 **Troubleshooting:** Install a supported OpenSSL and Python version, verify both are in PATH, and inspect assertion output. A differing provider or trust policy can change results; report differences rather than bypassing validation.
+
+---
+
+## LAB-10 — CA audit correlation (executed synthetic exercise)
+
+**Run:** `python3 scripts/check_identity_evidence.py`. The fixture includes duplicate forwarded records, two fictional CAs with the same request identifier, and incomplete request/issuance records. Correlate by CA and request ID rather than request ID alone. Distinguish request, issued and denied event types; missing matching events are unresolved evidence, not proof of misuse. The fixture is simplified: actual deduplication needs source channel, event record ID and host identity, and production correlation needs timestamps and schema validation.
+
+**Observed result, 2026-11-30:** PASS — one duplicate removed, two CA records with request ID 7 kept separate, request-only and issuance-only observations preserved. Five assertions passed. This is not a replay of Windows CA logs.
+
+## LAB-11 — Entra policy evidence coverage (executed synthetic exercise)
+
+The fixture contains five required fictional assets: A and C enforced, B report-only, D excluded, E missing evidence. The stated fictional policy requirement covers all five. Calculate verified enforcement independently of evidence coverage; avoid silently excluding the unknown asset.
+
+**Observed result, 2026-11-30:** PASS — two pass, two fail, one unknown; verified enforcement 40%, evidence coverage 80%. Four assertions passed. The simplified fixture is not a Conditional Access policy evaluator and cannot account for interacting policies, exclusions approved by the organization or actual resource behavior.
+
+[Reproducible script](../scripts/check_identity_evidence.py) · [Microsoft CA audit](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority) · [Conditional Access policy evaluation](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/how-to-view-applied-conditional-access-policies)
