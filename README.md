@@ -12,7 +12,7 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 | [Learning roadmap](ROADMAP.md) | 24-week beginner-to-professional study sequence. |
 | [Technical textbook](textbook/README.md) | Directory, authentication, PKI, cloud and governance chapters. |
 | [Cheatsheets](cheatsheets/README.md) | Concise technical and diagnostic references. |
-| [Lab workbook](labs/PRACTICAL-WORKBOOK.md) | Eight practical or tabletop exercises with expected evidence and completion criteria. |
+| [Lab workbook](labs/PRACTICAL-WORKBOOK.md) | Eight Windows/Entra exercises plus an executed offline PKI lab (five checks). |
 | [Incident atlas](case-studies/REAL-WORLD-INDEX.md) | 54 public incident and campaign studies, with reported facts separated from analysis. |
 | [Assessment practicum](assessment/ENTERPRISE-PRACTICUM.md) | Evidence classification, reporting and retesting. |
 | [Reference desk](docs/library.html#reference-desk) | ESC1–ESC17, 36 tool and assessment resources, and nine CVE references. |
@@ -29,5 +29,5 @@ For hosted access, enable GitHub Pages from the `main` branch and `/docs` folder
 
 [Research library](research/RESOURCES.md) · [Identity tool catalog](research/ADCS-TOOLS.md) · [CVE reference](research/IDENTITY-CVES.md) · [Reference evaluation](research/REFERENCE-REVIEW.md) · [Graph technical reference](docs/AD-GRAPH.md) · [Quality checks](QUALITY.md)
 
-Graph relationships describe conceptual dependencies and controls, not confirmed exploitability. Source-linked material and synthetic exercises are intended for authorized learning and assessment. Keep credentials, tokens and client evidence out of public repositories. Labs are authored exercises, not independently executed results. The source review and older diagrams remain available under `docs/` for reference.
+Graph relationships describe conceptual dependencies and controls, not confirmed exploitability. Source-linked material and synthetic exercises are intended for authorized learning and assessment. Keep credentials, tokens and client evidence out of public repositories. The offline PKI fixture passed five checks; Windows and Entra exercises remain authored, not independently executed. The source review and older diagrams remain available under `docs/` for reference.
 

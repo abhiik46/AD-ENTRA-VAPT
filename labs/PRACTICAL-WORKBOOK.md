@@ -1,6 +1,6 @@
 # Practical identity security lab workbook
 
-Eight hands-on or tabletop exercises with prerequisites, reproducible steps, expected observations, troubleshooting and grading criteria. All exercises are authored; execution on Windows and Entra has not been independently verified. Use only isolated, explicitly authorized environments. Time estimates are planning estimates.
+Eight Windows/Entra hands-on or tabletop exercises plus an independently executed offline PKI exercise with prerequisites, reproducible steps, expected observations, troubleshooting and grading criteria. All exercises are authored; execution on Windows and Entra has not been independently verified. Use only isolated, explicitly authorized environments. Time estimates are planning estimates.
 
 ## LAB-01 — Build and validate a small AD forest
 
@@ -262,3 +262,23 @@ Explain why DC integrity and tenant recovery require coordinated yet independent
 ### References
 - [Securing domain controllers](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack)
 - [Forest recovery planning](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover)
+
+---
+
+## LAB-09 — Certificate trust, hostname and purpose (executed offline)
+
+**PKI · Beginner/intermediate · Python 3 + OpenSSL**
+
+**Run:** `python3 scripts/check_pki_lab.py` from the repository root. The script creates two disposable local CAs and one test server certificate in an automatically cleaned temporary directory. It does not contact any network or use any real identity. It tests chain trust, hostname verification and certificate purpose independently. Read the [script](../scripts/check_pki_lab.py) for the exact fixture and assertions.
+
+| Test | Expected | Actual (OpenSSL 3.5.5, Python 3.13.5; 2026-11-30) |
+|---|---|---|
+| Trusted issuer and correct hostname | Accept | Pass |
+| Wrong hostname | Reject | Pass |
+| Unrelated root | Reject | Pass |
+| Server certificate for client authentication | Reject | Pass |
+| SAN and EKU metadata | Match fixture | Pass |
+
+**Interpretation:** A signed certificate is insufficient on its own: chain validation, identity and intended usage are separate. The exercise uses OpenSSL, not AD CS or Windows KDC mapping. It does not validate an ESC finding or establish Windows/Entra behavior. The temporary keys are automatically removed. Re-run after upgrading OpenSSL; do not use real keys.
+
+**Troubleshooting:** Install a supported OpenSSL and Python version, verify both are in PATH, and inspect assertion output. A differing provider or trust policy can change results; report differences rather than bypassing validation.

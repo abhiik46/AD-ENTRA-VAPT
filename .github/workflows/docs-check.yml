@@ -2,21 +2,45 @@ name: Documentation checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  links:
+  content:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Check local Markdown links
         run: python3 scripts/check_links.py
-
       - name: Validate graph data, JavaScript and default layouts
         run: node scripts/check_graph.cjs
+      - name: Execute offline PKI validation lab
+        run: python3 scripts/check_pki_lab.py
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
       - name: Install browser test dependency
         run: npm install --no-save --package-lock=false playwright@1.56.1
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Test interactive academy in Chromium
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Test interactive academy
+        env:
+          BROWSER_ENGINE: ${{ matrix.browser }}
         run: node scripts/check_browser.cjs
+  external-references:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit public reference URLs
+        run: python3 scripts/check_external_links.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-link-report
+          path: external-link-report.json

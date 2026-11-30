@@ -1,10 +1,14 @@
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
+const engine = process.env.BROWSER_ENGINE || 'chromium';
+const engines = {chromium, firefox, webkit};
+assertEngine();
+function assertEngine(){if(!engines[engine])throw Error('Unknown engine '+engine);}
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const url = name=>pathToFileURL(path.resolve('docs',name)).href;
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await engines[engine].launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
  try {
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -50,8 +54,25 @@ const url = name=>pathToFileURL(path.resolve('docs',name)).href;
  assert.equal(await page.locator('#incidentList details').count(),1);
  await page.goto(url('index.html')+'#practical-labs');await page.waitForURL('**/library.html#practical-labs');
  assert.equal(await page.locator('#labList details').count(),8);
+ await page.goto(url('library.html')+'#reference-desk');
+ assert.equal(await page.locator('#refResults details').count(),62);
+ await page.locator('#refKind').selectOption('AD CS');
+ assert.equal(await page.locator('#refResults details').count(),17);
+ await page.locator('#refSearch').fill('ESC17');
+ assert.equal(await page.locator('#refResults details').count(),1);
+ await page.locator('#refResults summary').click();
+ assert.match(await page.locator('#refResults details').innerText(),/Server certificate identity assurance/);
+ await page.locator('#refSearch').fill('');
+ await page.locator('#refKind').selectOption('CVE');
+ assert.equal(await page.locator('#refResults details').count(),9);
+ await page.locator('#refKind').selectOption('Tool');
+ assert.equal(await page.locator('#refResults details').count(),36);
+ await page.goto(url('ad-graph.html')+'#template');
+ await page.locator('#pkiDesk a').click();
+ await page.waitForURL('**/library.html?ref=ESC#reference-desk');
+ assert.equal(await page.locator('#refResults details').count(),17);
  assert.deepEqual(errors,[]);
- const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ const mobile=await browser.newPage({viewport:{width:390,height:844},...(engine==='firefox'?{}:{isMobile:true,hasTouch:true}),reducedMotion:'reduce'});
  const mobileErrors=[];mobile.on('pageerror',e=>mobileErrors.push(e.message));
  await mobile.goto(url('ad-graph.html')+'#kerberos');
  assert.equal(await mobile.locator('#motion').getAttribute('aria-pressed'),'false');
