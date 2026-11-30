@@ -27,7 +27,7 @@ For hosted access, enable GitHub Pages from the `main` branch and `/docs` folder
 
 ## Research and quality
 
-[Research library](research/RESOURCES.md) · [Identity tool catalog](research/ADCS-TOOLS.md) · [CVE reference](research/IDENTITY-CVES.md) · [Reference evaluation](research/REFERENCE-REVIEW.md) · [Graph technical reference](docs/AD-GRAPH.md) · [Quality checks](QUALITY.md)
+[Research library](research/RESOURCES.md) · [Identity tool catalog](research/ADCS-TOOLS.md) · [CVE reference](research/IDENTITY-CVES.md) · [Reference evaluation](research/REFERENCE-REVIEW.md) · [Graph technical reference](docs/AD-GRAPH.md) · [Source coverage review](docs/GRAPH-SOURCE-REVIEW.md) · [Quality checks](QUALITY.md)
 
 Graph relationships describe conceptual dependencies and controls, not confirmed exploitability. Source-linked material and synthetic exercises are intended for authorized learning and assessment. Keep credentials, tokens and client evidence out of public repositories. Three offline exercises passed their checks; live Windows and Entra exercises remain authored, not independently executed. The source review and older diagrams remain available under `docs/` for reference.
 
