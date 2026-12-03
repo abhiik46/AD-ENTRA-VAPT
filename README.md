@@ -17,7 +17,7 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 | [Assessment practicum](assessment/ENTERPRISE-PRACTICUM.md) | Evidence classification, reporting and retesting. |
 | [Reference desk](docs/library.html#reference-desk) | ESC1–ESC17, 49 tool and assessment resources, and nine CVE references. |
 | [AD CS field guide](textbook/ADCS-FIELD-GUIDE.md) | Certificate infrastructure, taxonomy and assessment. |
-| [Interview preparation](study/INTERVIEWS.md) | Technical questions and certification reading. |
+| [Interview preparation](study/INTERVIEWS.md) | Ten scenario-based interviews, 30 follow-ups, model answers, evidence rubrics and certification reading. [Practice online](docs/library.html#interview-studio). |
 
 ## Run locally
 
