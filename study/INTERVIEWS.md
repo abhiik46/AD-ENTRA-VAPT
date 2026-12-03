@@ -1,6 +1,8 @@
 # Identity security interviews
 
-[Interactive interview studio](../docs/library.html#interview-studio)
+[Interactive interview studio](../docs/library.html#interview-studio) · [Flashcard Studio](../docs/library.html#flashcards)
+
+The flashcard deck reuses 56 graph knowledge checks and all 30 interview follow-ups. Review due cards by domain, reveal answers, and rate recall to schedule practice.
 
 Practice explaining mechanisms, decision-making, evidence, and trade-offs. All cases are fictional and original; no live intrusion or lab execution is implied. The requested [ExplainTheHack lesson](https://explainthehack.com/lessons/kerberoasting) could not be retrieved directly. Indexed descriptions of its teaching approach informed the three-audience structure; technical research comes from the Microsoft and MITRE references below.
 
