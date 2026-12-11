@@ -14,6 +14,8 @@ jobs:
         run: python3 scripts/check_links.py
       - name: Validate graph data, JavaScript and default layouts
         run: node scripts/check_graph.cjs
+      - name: Validate simulator state machine
+        run: node scripts/check_simulator.cjs
       - name: Execute offline PKI validation lab
         run: python3 scripts/check_pki_lab.py
       - name: Execute offline identity evidence exercises

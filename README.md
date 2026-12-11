@@ -8,6 +8,7 @@ An interactive technical reference for Active Directory, AD CS, Microsoft Entra 
 
 | Resource | Purpose |
 |---|---|
+| [Enterprise simulator](docs/simulator.html) | Northstar fictional enterprise: searchable 2,500-user and 1,500-endpoint inventory, 12 evidence-driven assessments, scripted retest and report export. |
 | [Graph Studio](docs/ad-graph.html) | Animated, searchable network of 56 concepts and 82 relationships. Each node opens a technical article, worked example, diagram, knowledge check, evidence checklist and topic references. |
 | [Learning roadmap](ROADMAP.md) | 24-week beginner-to-professional study sequence. |
 | [Technical textbook](textbook/README.md) | Directory, authentication, PKI, cloud and governance chapters. |
