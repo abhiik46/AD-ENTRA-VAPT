@@ -7,7 +7,7 @@
 | Offline PKI experiment | `scripts/check_pki_lab.py`: 5/5 checks passed on OpenSSL 3.5.5 / Python 3.13.5, 2026-11-30 |
 | Synthetic CA audit and Entra policy evidence exercises | `scripts/check_identity_evidence.py`: both passed on Python 3.13.5, 2026-11-30 |
 | External reference reachability | `scripts/check_external_links.py`: reports reachable, locally verified repository targets, generated prefixes, review and unknown URLs in workflow artifact; HTTP status is not technical validation |
-| Enterprise simulator | `scripts/check_simulator.cjs` checks inventory, evidence gating, response retry and unresolved-case closure guard. Browser tests cover assessment, persistence, inventory and reporting. Synthetic data only. |
+| Enterprise simulator | `scripts/check_simulator.cjs` checks inventory, evidence gating, response retry, unresolved-case closure guard and 11 certificate/Conditional Access model assertions. Browser tests cover assessment, persistence, inventory and reporting. Synthetic data only. |
 | Windows domain / AD CS / Entra tenant execution | Not independently executed; eight authored lab exercises remain unverified |
 | Technical source integrity | Prefer vendor advisories, current product documentation and original research; record versions and applicability |
 | Data hygiene | Synthetic examples only; no customer data, credentials, tokens or real identity exports |
